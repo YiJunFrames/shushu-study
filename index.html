@@ -39,23 +39,40 @@ summary{cursor:pointer}
 #shelf details{border-top:1px solid #d4d3c7;padding:8px 0;margin:0}
 #shelf summary{font-weight:600;cursor:pointer}
 @media(max-width:510px){.trace{gap:4px}.trace small{font-size:12px}}
+.eraTools{padding:12px 0}
+.eraTools input{display:block;width:100%;box-sizing:border-box;margin:6px 0}
+.eraTools button,#compareCard button{font-size:14px;padding:5px 9px;margin:4px 5px 0 0}
+#hits{max-height:220px;overflow:auto}
+#compareCard{padding:14px;background:#fffef8;border-left:3px solid #b7955b;margin:12px 0;overflow-wrap:anywhere}
+#compareCard p{margin:5px 0;font-size:15px}
+#compareCard small{color:#944027}
+#compareCard a{font-size:14px}
+#compareCard summary{color:#944027}
+#shiftVolume{margin-bottom:6px}
+@media(max-width:500px){.scroll td:nth-child(2){min-width:115px}.scroll td:last-child{white-space:normal}}
 </style>
-<header><small>古籍研读　／　卷一 · 观物篇一至六</small><h1>术数书房</h1>以《皇极经世书》为主，兼读奇门、大六壬与六爻。条目为白话导读，点击出处联网核对原文。</header>
+<header><small>古籍研读　／　卷一、二 · 观物篇一至十二</small><h1>术数书房</h1>以《皇极经世书》为主，兼读奇门、大六壬与六爻。条目为白话导读，点击出处联网核对原文。</header>
 <section id="reader">
-<small>《皇极经世书》卷一上下　宋 · 邵雍</small>
+<small id="shiftVolume"></small>
 <h2 id="chapter"></h2>
 <p id="chapterNote"></p>
-<label>篇次 <select id="part"><option>一 · 子会</option><option>二 · 丑会</option><option>三 · 寅会</option><option>四 · 卯会</option><option>五 · 辰会</option><option>六 · 巳会</option></select></label>
-<label>累计世序 <input id="world" required type="number" min="1" max="2160" value="1"></label>
+<label>篇次 <select id="part"><option>一 · 子会</option><option>二 · 丑会</option><option>三 · 寅会</option><option>四 · 卯会</option><option>五 · 辰会</option><option>六 · 巳会</option><option>七 · 午会</option><option>八 · 未会</option><option>九 · 申会</option><option>十 · 酉会</option><option>十一 · 戌会</option><option>十二 · 亥会</option></select></label>
+<label>累计世序 <input id="world" required type="number" min="1" max="4320" value="1"></label>
 <button id="prev">上一运</button><button id="next">下一运</button>
+<div class="eraTools">
+<label for="monarch">按纪年查表</label>
+<input type="search" id="monarch" placeholder="例如 夏禹、蜀帝禅、宋仁宗、2243" maxlength="40" autocomplete="off">
+<div id="hits"></div>
+</div>
+<div id="compareCard"></div>
 <p id="positionInfo" aria-live="polite"></p>
 <div class="scroll"><table><thead><tr><th>累计世序</th><th>电子底本 · 本运十二行</th><th>元内年次</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p id="compare"></p>
-<details id="allVariants"><summary>校读索引 · 35 处</summary>
+<details id="allVariants"><summary>卷一校读点及卷二选例</summary>
 <div id="differences"></div></details>
 <details><summary>怎样读原表 · 底本和计算依据</summary>
 <p>日、月、星、辰分别对应元、会、运、世。表中上级栏位只在变化时重写。“辰辰”前字是栏名，后字是第五个地支。从一开始编号，世序乘三十得末年，再减二十九得首年。年次一列为现代换算。</p>
-<p>对照两份电子转录共 2,160 个世位，按栏次重排。两本逐行检查，去掉链接与空白，底本保留括号。末尾四条附记随世位拆开。底本页面可能有转录错误，校读意见待核书影。</p>
+<p>卷一、二按行位对齐一元 4320 世。四库转录中第 4253–4268 世保留整段，无法按行拆分；其余 4304 世逐行保留。另本有 4320 个世位。标作〔煬异体〕处原为图像字。计算年次与附记分开，电子转录待书影复核。</p>
 <a href="https://zh.wikisource.org/wiki/皇極經世書_(四庫全書本)/卷01上">四库本电子底本</a> ·
 <a href="https://zh.wikisource.org/wiki/皇極經世/卷一上">另一电子转录</a> ·
 <a href="https://commons.wikimedia.org/wiki/File:CADAL06064083_皇極經世書·卷一上.djvu">卷一上影像目录</a><br>
@@ -82,7 +99,7 @@ summary{cursor:pointer}
 <section>
 <h2>从年序定位会、运、世</h2>
 <label>本元第 <input id="ordinal" type="number" min="1" max="129600" value="361" style="width:100px"> 年</label>
-<output id="position"></output>
+<output id="position"></output><button id="toTable">按元内年次定位原表</button>
 <details><summary>展开算例与反算方法</summary>
 <p>从 1 数起，先减 1 得到已经过的整年数。依次除以 10800、360、30，每步把余数交给下一步。各商加 1 得到会、运、世，最后余数加 1 得到世内年次。</p>
 <p>例：11252 − 1 = 11251。除以 10800 得 1 余 451，除余数以 360 得 1 余 91，再除以 30 得 3 余 1。因此是第 2 会的第 2 运、第 4 世、第 2 年。反算为 10800 + 360 + 3 × 30 + 2 = 11252。</p>
@@ -183,6 +200,38 @@ summary{cursor:pointer}
     "ex26": [
       "哔哩哔哩 · 无量山一片云",
       "https://www.bilibili.com/video/BV1wJFkz6Et5/"
+    ],
+    "base20": [
+      "四库本卷二上",
+      "https://zh.wikisource.org/wiki/皇極經世書_(四庫全書本)/卷02上"
+    ],
+    "other20": [
+      "另本卷二上",
+      "https://zh.wikisource.org/wiki/皇極經世/卷二上"
+    ],
+    "base21": [
+      "四库本卷二中",
+      "https://zh.wikisource.org/wiki/皇極經世書_(四庫全書本)/卷02中"
+    ],
+    "other21": [
+      "另本卷二中",
+      "https://zh.wikisource.org/wiki/皇極經世/卷二中"
+    ],
+    "base22": [
+      "四库本卷二下",
+      "https://zh.wikisource.org/wiki/皇極經世書_(四庫全書本)/卷02下"
+    ],
+    "other22": [
+      "另本卷二下",
+      "https://zh.wikisource.org/wiki/皇極經世/卷二下"
+    ],
+    "chronicle": [
+      "《大事记续编》卷二十二",
+      "https://zh.wikisource.org/wiki/大事記續編_(四庫全書本)/卷22"
+    ],
+    "year244": [
+      "公元 244 年 · 年号对照",
+      "https://zh.wikipedia.org/wiki/244年"
     ]
   },
   "cases": [
@@ -394,9 +443,15 @@ summary{cursor:pointer}
     "寅会起于第六十一运。它的首行和子会一样写星甲、辰子，区别要看月栏与括号中的累计序号。",
     "卯会从第九十一运起。卷一上最后一世止于元内第 32400 年，这一会的第一世从第 32401 年开始。卷次改变，世序连续。",
     "辰会第一行写月辰、星甲、辰子。月栏的辰标记第五会，辰栏的子标记本运第一世。到第五世，辰栏才读作辰辰。",
-    "巳会统领第一百五十一至一百八十运。会首“己／巳”有异文。末四世附唐尧、虞舜年数，读表时将帝王纪年和累计世序分开。"
+    "巳会统领第一百五十一至一百八十运。会首“己／巳”有异文。末四世附唐尧、虞舜年数，读表时将帝王纪年和累计世序分开。",
+    "午会从第 2161 世起。前段可见帝王年次，部分世位并列多个政权。读作该世的纪年附注，不能把一个世位拆成多世。",
+    "未会从第 2521 世起，第一运的累计运序为 211。上一会最后一运是第 210 运，换会后月栏从午换成未。",
+    "申会从第 2881 世起。首行为本会第一运，累计第 241 运。按元内年次查表，从第 86401 年开始。",
+    "酉会首行为第 3241 世。月酉与辰栏里的酉是两种位置，前者标记会，后者在每运第十世出现。",
+    "戌会首行按地支应读戌，四库电子转录作戊，另本作戌。下表照录，并把计算位置另列。",
+    "亥会是本元最后一会，止于第 360 运、第 4320 世。其末年 129600 仍在本元；第 4253 至 4268 世须对照整块文字。"
   ],
-  "note": "四库本卷一上下电子转录，按世序重排。HJ-01 以 67017 加有效年为一基年次，1984 甲子起鼎，先天圆图去四正卦。值年卦为现代对照算例，使用东八区七月一日正午。均待校订，不含历史应验结论。",
+  "note": "四库本卷一、卷二电子转录，按世序重排。HJ-01 以 67017 加有效年为一基年次，1984 甲子起鼎，先天圆图去四正卦。值年卦为现代对照算例，使用东八区七月一日正午。均待校订，不含历史应验结论。卷二下 4253–4268 世的四库转录无法可靠拆行，original 为空，共同参照 unresolved.text。",
   "variants": {
     "99": [
       "辰寅〈九十九〉",
@@ -574,8 +629,15 @@ summary{cursor:pointer}
       "底本作干，另本作千。看它处在一千九百四十二和一千九百四十四之间。"
     ]
   },
-  "edition": "vol1-2",
+  "edition": "vol1-2-full",
   "readingList": [
+    [
+      "三国并列纪年",
+      "卷二上第 2243 世另本列魏、蜀、吴三项。对读《大事记续编》同年的正始、延熙、赤乌纪年。君主在位的计数与年号可能使用不同起点。",
+      "other20",
+      "chronicle",
+      "year244"
+    ],
     [
       "卷首对读",
       "识典的篇六开头也写“月己”，其公开摘录可核栏名。中国哲学书电子化计划的卷一下开头可查“月卯”，自动转录的重复字符需回到影像核对。",
@@ -618,6 +680,377 @@ summary{cursor:pointer}
     "2158": "唐堯〈五十一〉",
     "2159": "虞舜〈九〉",
     "2160": "虞舜〈三十九〉"
+  },
+  "unresolved": {
+    "first": 4253,
+    "last": 4268,
+    "text": [
+      "辰辰辰〈未四千二百五十〉巳辰午〈三四千二百五十〉辰未辰〈四四千二百五十〉申辰酉〈五四千二百五十〉",
+      "辰〈六〉〈五四千二百十〉戌辰亥〈七四千二百五十〉星己辰〈八四千二百五十〉子辰丑〈九四千二百六〉",
+      "辰寅辰〈十三百五十〉卯辰辰〈六四千二百六十〉",
+      "辰巳辰〈一四千二百六十〉午辰未〈二四千二百六十〉四千二〈三四千二百六十〉百五十〈四四千二百六十〉三四千〈五四千二百六十〉二百五〈六四千二百六十〉十四四〈七四千二百六十〉"
+    ]
+  },
+  "critical": {
+    "2161": "从巳会转入午会。日栏仍记甲一，累计星序从 180 到 181，累计世序从 2160 到 2161。另本在这里附夏禹八。",
+    "2174": "四库转录附夏發十四，另本作夏癸十一，名字与数字都不同。用世序定位，君名暂不定夺。",
+    "2243": "同一世位三项并列。按本版假设，世首为 67261 − 67017 = 公元 244 年。《大事记续编》同年列魏正始五年、蜀延熙七年、吴赤乌七年。另本蜀帝禅二十二、吴帝权二十三采用另一种计数，不能直接当成年号。",
+    "2255": "底本帝名含图像字，本页标作〔煬异体〕，另本用煬。不要据此处错位的数字推在位年数。",
+    "2266": "此行另本的纪年栏留空，前后有唐昭宗和宋太祖附记。本页保留空栏。",
+    "2269": "第 190 运起点。另本前后两项为宋仁宗二与三十二，恰差 30。按本版积年约定，两行世首分别对应 1024 与 1054。",
+    "2270": "本行另本附宋仁宗三十二，后一世转为空栏，不能把帝名向下延用。",
+    "2301": "世首积年 69001，减 67017 得 1984，三十个年次止于 2013。公历映射采用研习台的现代约定。",
+    "2302": "世首积年 69031，减 67017 得 2014。与上一世同属第 192 运。",
+    "2989": "另本星栏位置重复上一行的辰亥。世序按位置计算，保留原栏。",
+    "3601": "戊为天干，戌为地支。月栏属于地支序，计算按戌，底本另保留戊。",
+    "4320": "末世起于元内 129571 年，末年为 129600。按一基序号，下一年才进入下一元。"
+  },
+  "primaryChanges": {
+    "2161": "日甲〈一〉月午〈七〉星甲〈一百八十一〉辰子〈二千一百六十一〉夏禹〈八〉",
+    "2162": "辰丑〈二千一百六十二〉夏太康〈二〉",
+    "2163": "辰寅〈二千一百六十三〉夏仲康〈二〉",
+    "2164": "辰卯〈二千一百六十四〉夏王相〈二十〉",
+    "2165": "辰辰〈二千一百六十五〉夏少康〈二十三〉",
+    "2166": "辰巳〈二千一百六十六〉夏少康〈五十三〉",
+    "2167": "辰午〈二千一百六十七〉夏王槐〈四〉",
+    "2168": "辰未〈二千一百六十八〉夏芒〈八〉",
+    "2169": "辰申〈二千一百六十九〉夏不降〈四〉",
+    "2170": "辰酉〈二千一百七十〉夏不降〈三十四〉",
+    "2171": "辰戌〈二千一百七十一〉夏扄〈五〉",
+    "2172": "辰亥〈二千一百七十二〉夏廑〈十四〉",
+    "2173": "星乙〈一百八十二〉辰子〈二千一百七十三〉夏孔甲〈二十三〉",
+    "2174": "辰丑〈二千一百七〉夏發〈十四〉",
+    "2175": "辰寅〈十一二千一〉夏癸〈百七〉",
+    "2176": "辰卯〈十五二十二〉夏癸〈二千〉",
+    "2177": "辰辰〈一百七十六〉商太甲〈五十〉",
+    "2178": "辰巳〈二二千一百〉商沃丁〈七十〉",
+    "2179": "辰午〈七十七二千〉商太庚〈一百〉",
+    "2180": "辰未〈七十八十四〉商雍己〈二〉",
+    "2181": "辰申〈千一百七十〉商太戊〈九十〉",
+    "2182": "辰酉〈五二千一百〉商太戊〈八十〉",
+    "2183": "辰戌〈三二千一百〉商仲丁〈八〉",
+    "2184": "辰亥〈十一二十一〉商亶甲〈二〉",
+    "2185": "星丙〈千一百八〉辰子〈十二五十一〉商祖辛〈二〉",
+    "2186": "辰丑〈千一百八十〉商沃甲〈三六〉",
+    "2187": "辰寅〈二千一百八〉商祖丁〈十四〉",
+    "2188": "辰卯〈八一百八十〉商陽甲〈三〉",
+    "2189": "辰辰〈二千一百八〉商盤庚〈十五〉",
+    "2190": "辰巳〈二千一百九〉商小乙〈十〉",
+    "2191": "辰午〈六二千一百〉商武丁〈九〉",
+    "2192": "辰未〈十一八二千〉商武丁〈一百九〉",
+    "2193": "辰申〈十二二十八〉商祖甲〈二〉",
+    "2194": "辰酉〈千一百九十〉商祖甲〈三二二〉",
+    "2195": "辰戌〈千一百九十〉商武乙〈四〉",
+    "2196": "辰亥〈三十二二千〉商帝乙〈一百九〉",
+    "2197": "星丁〈十五二二〉辰子〈千一百九十〉商受辛〈六二〉",
+    "2198": "辰丑〈十五一百八〉周成王〈十〉",
+    "2199": "辰寅〈四二千一百〉周康王〈九〉",
+    "2200": "辰卯〈十七十〉周昭王〈八〉",
+    "2201": "辰辰〈二千一百〉周昭王〈九十八〉",
+    "2202": "辰巳〈九二千一〉周穆王〈百九〉",
+    "2203": "辰午〈十九二二〉周穆王〈千二百〉",
+    "2204": "辰未〈六二千二〉周懿王〈百〉",
+    "2205": "辰申〈一三十六〉周考王〈二千〉",
+    "2206": "辰酉〈二千二百〉周厲王〈六十〉",
+    "2207": "辰戌〈二二千二〉周厲王〈百七四〉",
+    "2208": "辰亥〈十二二千〉周宣王〈二百八〉",
+    "2209": "星戊〈二十一一〉辰子〈百八十五〉周幽王〈二〉",
+    "2210": "辰丑〈千二百九〉周平王〈五二千〉",
+    "2211": "辰寅〈二百十二十〉周桓王〈四〉",
+    "2212": "辰卯〈二千二百十〉周荘王〈一〉",
+    "2213": "辰辰〈二二千二百〉周惠王〈十二〉",
+    "2214": "辰巳〈十二千二百〉周襄王〈十三二〉",
+    "2215": "辰午〈十二千二百〉周定王〈十〉",
+    "2216": "辰未〈四二十五二〉周靈王〈千〉",
+    "2217": "辰申〈二百十五十〉周景王〈二〉",
+    "2218": "辰酉〈千二百十六〉周敬王〈五二〉",
+    "2219": "辰戌〈千二百十七〉周敬王〈八二千〉",
+    "2220": "辰亥〈二百十八十〉周貞王〈三二千〉",
+    "2221": "星己〈二百十九〉辰子〈四十三二千〉周威烈〈二〉",
+    "2222": "辰丑〈二千二百二〉周安王〈十二〉",
+    "2223": "辰寅〈十五二千二〉周顯王〈百二〉",
+    "2224": "辰卯〈十三十六二〉周顯王〈千二〉",
+    "2225": "辰辰〈百二十四十〉周赧王〈七二〉",
+    "2226": "辰巳〈千二百二十〉周赧王〈五十八〉",
+    "2227": "辰午〈二千二百二〉秦始皇〈十〉",
+    "2228": "辰未〈六四十八二〉漢髙祖〈千〉",
+    "2229": "辰申〈二百二十七〉漢文帝〈十〉",
+    "2230": "辰酉〈二千二百二〉漢景帝〈十〉",
+    "2231": "辰戌〈八元二千二〉漢武帝〈百二十〉",
+    "2232": "辰亥〈九四二千二〉漢武帝〈百三十〉",
+    "2233": "星庚〈十二千二〉辰子〈百三十一二〉漢宣帝〈十四〉",
+    "2234": "辰丑〈二千二百三〉漢成帝〈十〉",
+    "2235": "辰寅〈二五十四一〉漢平帝〈百〉",
+    "2236": "辰卯〈八十七二千〉漢光武〈二百〉",
+    "2237": "辰辰〈三十三十七〉漢明帝〈二〉",
+    "2238": "辰巳〈二千二百三〉漢和帝〈十〉",
+    "2239": "辰午〈八六二千二〉漢安帝〈百三〉",
+    "2240": "辰未〈十九十八二〉漢桓帝〈千〉",
+    "2241": "辰申〈二百四十八〉漢靈帝〈二千〉",
+    "2242": "辰酉〈二百四十一〉漢獻帝〈十七〉",
+    "2243": "辰戌〈二千二百四〉魏帝",
+    "2244": "辰亥〈十二二十五〉晉武帝〈二〉吴帝皓〈千二〉",
+    "2245": "星辛〈百四十三〉辰子〈二千二百四〉晉惠帝〈十四〉",
+    "2246": "辰丑〈十十二一百〉晉成帝〈八〉",
+    "2247": "辰寅〈十八二千二〉晉哀帝〈百〉",
+    "2248": "辰卯〈四十五十四〉晉武帝〈二千〉後魏道武〈二〉",
+    "2249": "辰辰〈百四十六九〉宋帝義隆〈二〉後魏太武〈千〉",
+    "2250": "辰巳〈二百四十七〉宋武帝〈三〉後魏文成〈二〉",
+    "2251": "辰午〈千二百四十〉齊武帝〈八〉後魏孝文〈二十〉",
+    "2252": "辰未〈二一二千二〉梁武帝〈百四〉後魏宣武〈十九〉",
+    "2253": "辰申〈元元二千二〉梁武帝〈百五〉西魏文帝〈十二〉",
+    "2254": "辰酉〈二千二百五〉陳宣帝〈十〉後周武帝〈四七〉",
+    "2255": "辰戌〈十五二千二〉隋〔煬异体〕帝〈百〉",
+    "2256": "辰亥〈五十五元二〉唐太宗〈千〉",
+    "2257": "星壬〈二百五十〉辰子〈六九一百八〉唐髙宗〈十九〉",
+    "2258": "辰丑〈二千二百五〉唐中宗〈十七〉",
+    "2259": "辰寅〈十五二千二〉唐𤣥宗〈百五〉",
+    "2260": "辰卯〈十八十一二〉唐𤣥宗〈千二〉",
+    "2261": "辰辰〈百五十九十〉唐徳宗〈三〉",
+    "2262": "辰巳〈二千二百六〉唐憲宗〈十〉",
+    "2263": "辰午〈四十三二千〉唐武宗〈二〉",
+    "2264": "辰未〈百六十一五〉唐僖宗〈二〉",
+    "2265": "辰申〈千二百六十〉唐昭宗〈二九〉",
+    "2266": "辰酉〈二千二百六〉",
+    "2267": "辰戌〈十三四二千〉宋太祖〈二〉",
+    "2268": "辰亥〈百六十四元〉宋太宗〈二千〉",
+    "2269": "星癸〈二百六〉辰子〈十五十六二〉宋仁宗〈千〉",
+    "2270": "辰丑〈二千二百七〉宋仁宗〈十三十〉",
+    "2271": "辰寅〈二二千二百七〉",
+    "2272": "辰卯〈十一二千二百〉",
+    "2273": "辰辰〈七十二二千二〉",
+    "2274": "辰巳〈百七十三二千〉",
+    "2275": "辰午〈二百七十四二〉",
+    "2276": "辰未〈千二百七十五〉",
+    "2277": "辰申〈二千二百七十〉",
+    "2278": "辰酉〈六二千二百七〉",
+    "2279": "辰戌〈十七二千二百〉",
+    "2280": "辰亥〈七十八二千〉",
+    "2281": "星甲〈二百七十〉辰子〈九二千二百八〉",
+    "2282": "辰丑〈十一百九十一〉",
+    "2283": "辰寅〈二千二百八十〉",
+    "2284": "辰卯〈一二千二百八〉",
+    "2285": "辰辰〈十二二千二百〉",
+    "2551": "辰午〈二十五百五十一〉",
+    "2669": "辰辰〈二十六百六十九〉",
+    "2811": "辰寅〈二千百十一〉",
+    "3040": "辰卯〈三十四十〉",
+    "3076": "辰卯〈三千七六〉",
+    "3170": "辰丑〈三千二百七十〉",
+    "3228": "辰亥〈三年二百二十八〉",
+    "3310": "辰酉〈三千三百〉",
+    "3427": "辰午〈二千四百二十七〉",
+    "3601": "日甲〈一〉月戊〈十一〉星甲〈三百一〉辰子〈三千六百一〉",
+    "3670": "辰酉〈三十六百七十〉",
+    "3709": "星癸〈三百一十〉辰子〈三千七百九〉",
+    "3721": "星甲〈三百一十一〉辰子〈三千七百二十一〉",
+    "3733": "星乙〈三百一十二〉辰子〈三千七百三十三〉",
+    "3745": "星丙〈三百一十三〉辰子〈三千七百四十五〉",
+    "3757": "星丁〈三百一十四〉辰子〈三千七百五十七〉",
+    "3769": "星戊〈三百一十五〉辰子〈三千七百六十九〉",
+    "3781": "星己〈三百一十六〉辰子〈三千七百八十一〉",
+    "3793": "星庚〈三百一十七〉辰子〈三千七百九十三〉",
+    "3805": "星辛〈三百一十八〉辰子〈三千八百五〉",
+    "3810": "辰巳〈三千八百一十〉",
+    "3811": "辰午〈三千八百一十一〉",
+    "3812": "辰未〈三千八百一十二〉",
+    "3813": "辰申〈三千八百一十三〉",
+    "3814": "辰酉〈三千八百一十四〉",
+    "3815": "辰戌〈三千八百一十五〉",
+    "3816": "辰亥〈三千八百一十六〉",
+    "3817": "星壬〈三百一十九〉辰子〈三千八百一十七〉",
+    "3818": "辰丑〈三千八百一十八〉",
+    "3819": "辰寅〈三千八百一十九〉",
+    "3846": "辰巳〈三十八百四十六〉",
+    "3910": "辰酉〈三千九百一十〉",
+    "3911": "辰戌〈三千九百一十一〉",
+    "3912": "辰亥〈三千九百一十二〉",
+    "3913": "星庚〈三百二十七〉辰子〈三千九百一十三〉",
+    "3914": "辰丑〈三千九百一十四〉",
+    "3915": "辰寅〈三千九百一十五〉",
+    "3916": "辰卯〈三千九百一十六〉",
+    "3917": "辰辰〈三千九百一十七〉",
+    "3918": "辰巳〈三千九百一十八〉",
+    "3919": "辰午〈三千九百一十九〉",
+    "4002": "辰巳〈四十二〉",
+    "4010": "辰丑〈四千一十〉",
+    "4011": "辰寅〈四千一十一〉",
+    "4012": "辰卯〈四千一十二〉",
+    "4013": "辰辰〈四千一十三〉",
+    "4014": "辰巳〈四千一十四〉",
+    "4015": "辰午〈四千一十五〉",
+    "4016": "辰未〈四千一十六〉",
+    "4017": "辰申〈四千一十七〉",
+    "4018": "辰酉〈四千一十八〉",
+    "4019": "辰戌〈四千一十九〉",
+    "4110": "辰巳〈四千一百一十〉",
+    "4111": "辰午〈四千一百一十一〉",
+    "4112": "辰未〈四千一百一十二〉",
+    "4113": "辰申〈四千一百一十三〉",
+    "4114": "辰酉〈四千一百一十四〉",
+    "4115": "辰戌〈四千一百一十五〉",
+    "4116": "辰亥〈四千一百一十六〉",
+    "4117": "星丁〈三百四十四〉辰子〈四千一百一十七〉",
+    "4118": "辰丑〈四千一百一十八〉",
+    "4119": "辰寅〈四千一百一十九〉",
+    "4211": "辰戌〈四千二百一十一〉",
+    "4212": "辰亥〈四千二百一十二〉",
+    "4213": "星乙〈三百五十二〉辰子〈四千二百一十三〉",
+    "4214": "辰丑〈四千二百一十四〉",
+    "4215": "辰寅〈四千二百一十五〉",
+    "4216": "辰卯〈四千二百一十六〉",
+    "4217": "辰辰〈四千二百一十七〉",
+    "4218": "辰巳〈四千二百一十八〉",
+    "4219": "辰午〈四千二百一十九〉",
+    "4310": "辰丑〈四千三百一十〉",
+    "4311": "辰寅〈四千三百一十一〉",
+    "4312": "辰卯〈四千三百一十二〉",
+    "4313": "辰辰〈四千三百一十三〉",
+    "4314": "辰巳〈四千三百一十四〉",
+    "4315": "辰午〈四千三百一十五〉",
+    "4316": "辰未〈四千三百一十六〉",
+    "4317": "辰申〈四千三百一十七〉",
+    "4318": "辰酉〈四千三百一十八〉",
+    "4319": "辰戌〈四千三百一十九〉"
+  },
+  "otherChanges": {
+    "2569": "星戊二百一十三辰子二千五百六十九",
+    "2581": "星己二百一十四辰子二千五百八十一",
+    "2593": "星庚二百一十五辰子二千五百九十三",
+    "2694": "辰已二千六百九十四",
+    "2926": "辰申二千九百二十五",
+    "2929": "星戊二百四十五辰子二十九百二十九",
+    "2989": "辰亥二千九百八十八辰子二千九百八十九",
+    "3006": "辰己三千六",
+    "3210": "辰已三千二百一十",
+    "3215": "辰戌三十二百一十五",
+    "3411": "辰寅三千四百十一",
+    "3412": "辰卯三千四百十二",
+    "3413": "辰辰三千四百十三",
+    "3414": "辰巳三千四百十四",
+    "3415": "辰午三千四百十五",
+    "3416": "辰未三千四百十六",
+    "3417": "辰申三千四百十七",
+    "3418": "辰酉三千四百十八",
+    "3419": "辰戌三千四百十九",
+    "3421": "星已二百八十六辰子三千四百二十一",
+    "3481": "星癸二百九十一辰子三千四百八十一",
+    "3493": "星甲二百九十二辰子三千四百九十三",
+    "3505": "星乙二百九十三辰子三千五百五",
+    "3594": "辰已三千五百九十四",
+    "4019": "辰酉四千一十八",
+    "4228": "辰寅四千二百二十七"
+  },
+  "reigns": {
+    "2161": "夏禹八",
+    "2162": "夏太康二",
+    "2163": "夏仲康二",
+    "2164": "夏王相二十",
+    "2165": "夏少康二十三",
+    "2166": "夏少康五十三",
+    "2167": "夏王槐四",
+    "2168": "夏芒八",
+    "2169": "夏不降四",
+    "2170": "夏不降三十四",
+    "2171": "夏扃五",
+    "2172": "夏廑十四",
+    "2173": "夏孔甲二十三",
+    "2174": "夏癸十一",
+    "2175": "夏癸二十二",
+    "2176": "夏癸五十二",
+    "2177": "商太甲十七",
+    "2178": "商沃丁十四",
+    "2179": "商太庚十五",
+    "2180": "商雍己三",
+    "2181": "商太戊二十一",
+    "2182": "商太戊五十一",
+    "2183": "商仲丁六",
+    "2184": "商亶甲八",
+    "2185": "商祖辛十",
+    "2186": "商沃甲二十四",
+    "2187": "商祖丁二十九",
+    "2188": "商陽甲二",
+    "2189": "商盤庚二十五",
+    "2190": "商小乙六",
+    "2191": "商武丁八",
+    "2192": "商武丁三十八",
+    "2193": "商祖甲二",
+    "2194": "商祖甲三十二",
+    "2195": "商武乙二",
+    "2196": "商帝乙二十五",
+    "2197": "商受辛十八",
+    "2198": "周成王九",
+    "2199": "周康王二",
+    "2200": "周昭王六",
+    "2201": "周昭王三十六",
+    "2202": "周穆王十五",
+    "2203": "周穆王四十五",
+    "2204": "周懿王八",
+    "2205": "周考十三",
+    "2206": "周厲王十二",
+    "2207": "周厲王四十二",
+    "2208": "周宣王二十一",
+    "2209": "周幽王五",
+    "2210": "周平王二十四",
+    "2211": "周桓王三",
+    "2212": "周莊王十",
+    "2213": "周惠王二十",
+    "2214": "周襄王二十五",
+    "2215": "周定王十",
+    "2216": "周靈王五",
+    "2217": "周景王八",
+    "2218": "周敬王十三",
+    "2219": "周敬王四十三",
+    "2220": "周貞定二十三",
+    "2221": "周威烈十九",
+    "2222": "周安王十五",
+    "2223": "周顯王十二",
+    "2224": "周顯王四十二",
+    "2225": "周赧王十八",
+    "2226": "周赧王四十八",
+    "2227": "秦始皇十",
+    "2228": "漢高祖元",
+    "2229": "漢文帝三",
+    "2230": "漢景帝十",
+    "2231": "漢武帝二十四",
+    "2232": "漢武帝五十四",
+    "2233": "漢宣帝十七",
+    "2234": "漢成帝六",
+    "2235": "漢平帝四",
+    "2236": "漢光武十一",
+    "2237": "漢明帝七",
+    "2238": "漢和帝六",
+    "2239": "漢安帝十八",
+    "2240": "漢桓帝八",
+    "2241": "漢靈帝十七",
+    "2242": "漢獻帝二十六",
+    "2243": "魏帝芳五、蜀帝禪二十二、吳帝權二十三",
+    "2244": "晉武帝十、吳帝皓十",
+    "2245": "晉惠帝十四",
+    "2246": "晉成帝九",
+    "2247": "晉哀帝三",
+    "2248": "晉武帝二十二、後魏道武十",
+    "2249": "宋帝義隆元、後魏太武元",
+    "2250": "宋武帝二、後魏文成三",
+    "2251": "齊武帝二、後魏孝文十四",
+    "2252": "梁武帝十三、後魏宣武十五",
+    "2253": "梁武帝四十三、西魏文帝十一",
+    "2254": "陳宣帝七、後周武帝十五",
+    "2255": "隋煬帝六",
+    "2256": "唐太宗九",
+    "2257": "唐高宗十五",
+    "2258": "唐中宗十一",
+    "2259": "唐玄宗十三",
+    "2260": "唐玄宗四十三",
+    "2261": "唐德宗五",
+    "2262": "唐獻宗九",
+    "2263": "唐武宗四",
+    "2264": "唐僖宗元",
+    "2265": "唐昭宗十六",
+    "2267": "宋太祖五",
+    "2268": "宋太宗十九",
+    "2269": "宋仁宗二",
+    "2270": "宋仁宗三十二"
   }
 }
 </script>
@@ -641,19 +1074,30 @@ function sourceRow(number){
   const partIndex=Math.floor(elapsed/360)
   const yunIndex=Math.floor(elapsed/12)
   let line=''
-  if(elapsed%360===0)line='日甲〈一〉月'+twelveBranches[partIndex]+'〈'+digits[partIndex+1]+'〉'
+  if(elapsed%360===0)line='日甲〈一〉月'+twelveBranches[partIndex]+'〈'+tableNumber(partIndex+1)+'〉'
   if(elapsed%12===0)line+='星'+tenStems[yunIndex%10]+'〈'+tableNumber(yunIndex+1)+'〉'
   line+='辰'+twelveBranches[elapsed%12]+'〈'+tableNumber(number)+'〉'
   const marker=papers.markers[number]||''
+  const expected=line
   line+=marker
   const variant=papers.variants[number]
-  const original=variant?.[0]||line
+  const unresolved=number>=papers.unresolved.first && number<=papers.unresolved.last
+  const original=unresolved?null:(papers.primaryChanges[number]||variant?.[0]||line)
   // 另本在部分百位或千位后补写“一十”，以下对应本次对照的卷一用字。
   const compact=line.replace(/[〈〉]/g,'')
   const expanded=compact.replace(/([百千])十/g,'$1一十')
   const shorthand=number<200||number===1309||(number>=710&&number<=719)
-  const parallel=variant?.[1]||(shorthand?compact:expanded)
-  return {number,original,parallel,marker,first:elapsed*30+1,last:number*30}
+  const otherMarker=papers.reigns[number]||''
+  const parallel=(papers.otherChanges[number]||variant?.[1]||(shorthand?compact:expanded))+otherMarker
+  const reigns=otherMarker?otherMarker.split('、').map(entry=>{
+    const match=entry.match(/^(.+?)([元一二三四五六七八九十百]+)$/)
+    return match?{ruler:match[1],yearText:match[2]}:{ruler:entry,yearText:''}
+  }):[]
+  const baseNote=original?.match(/辰[子丑寅卯辰巳午未申酉戌亥]〈[^〉]+〉(.*)$/)?.[1]||''
+  const part=partIndex+1
+  const volume=part<=6?(part<=3?'卷一上':'卷一下'):'卷二'+'上中下'[Math.floor((part-7)/2)]
+  return {number,volume,part,original,parallel,marker:marker||baseNote,otherMarker,reigns,
+    unresolved,expected,first:elapsed*30+1,last:number*30}
 }
 function addText(parent,tag,value){
   const node=document.createElement(tag)
@@ -733,11 +1177,75 @@ function listSources(parent){
     })
   }
 }
+const eraInput=document.getElementById('monarch')
+const eraHits=document.getElementById('hits')
+const namesMap={尧:'堯',汉:'漢',吴:'吳',禅:'禪',晋:'晉',权:'權',发:'發',灵:'靈',献:'獻',齐:'齊',陈:'陳',炀:'煬',后:'後',东:'東',厉:'厲',显:'顯',阳:'陽',贞:'貞',盘:'盤',庄:'莊',髙:'高',𤣥:'玄',徳:'德',荘:'莊'}
+function normalizeName(text){
+  return Array.from(text,c=>namesMap[c]||c).join('').replace(/[〈〉\s]/g,'')
+}
+function lookupReigns(){
+  const term=normalizeName(eraInput.value)
+  eraHits.replaceChildren()
+  const related=[]
+  if(!term){
+    related.push(2161,2243,2269,2302,4253,4320)
+  }else if(/^\d+$/.test(term)){
+    if(+term>=1&&+term<=4320)related.push(+term)
+  }else{
+    for(let i=2157;i<=2270;i++){
+      const row=sourceRow(i)
+      if(normalizeName(row.otherMarker+' / '+row.marker).includes(term))related.push(i)
+    }
+  }
+  if(related.length===0)addText(eraHits,'small','无对应纪年。可输入帝名片段或 1–4320 的累计世序。')
+  for(const num of related){
+    const row=sourceRow(num)
+    const labels={2302:'当代算例',4253:'待拆行',4320:'一元之末'}
+    const button=addText(eraHits,'button',num+' · '+(row.otherMarker||row.marker||labels[num]||'定位'))
+    button.onclick=()=>seekRecord(num)
+  }
+}
+eraInput.oninput=lookupReigns
+lookupReigns()
+function renderEvidence(row){
+  const card=document.getElementById('compareCard')
+  card.replaceChildren()
+  const n=row.number
+  addText(card,'strong',row.volume+' · 第 '+n+' 世　元内 '+row.first+'–'+row.last+' 年')
+  addText(card,'p','四库转录　'+(row.original||'该段混排，逐世栏暂缺。'))
+  addText(card,'p','另本转录　'+row.parallel)
+  if(row.reigns.length){
+    addText(card,'p','另本纪年　'+row.reigns.map(entry=>entry.ruler+' · '+(entry.yearText||'年次待核')).join('　／　'))
+  }
+  if(row.unresolved){
+    const block=addText(card,'details','')
+    addText(block,'summary','查看第 4253–4268 世混排原段')
+    for(const line of papers.unresolved.text)addText(block,'p',line)
+  }
+  const comment=papers.critical[n]||papers.variants[n]?.[2]
+  if(comment)addText(card,'p',comment)
+  if(row.unresolved||row.original!==row.expected+row.marker||papers.otherChanges[n]){
+    addText(card,'small','按行位推算　'+row.expected+'。此项用于校读，原字保留在上方。')
+  }
+  const refs= row.part<=3?['volume','parallel']:row.part<=6?['lower','lowerParallel']:
+    ['base2'+Math.floor((row.part-7)/2),'other2'+Math.floor((row.part-7)/2)]
+  if(n===2243)refs.push('chronicle','year244')
+  const links=addText(card,'div','')
+  refs.forEach((key,i)=>{
+    if(i)links.append(' · ')
+    sourceLink(links,...papers.sources[key])
+  })
+}
+
+function seekRecord(number){
+  jump(number)
+  document.getElementById('compareCard').scrollIntoView({block:'nearest'})
+}
 const world=document.getElementById('world')
 const part=document.getElementById('part')
 const rows=document.getElementById('rows')
 function jump(value){
-  if(!Number.isInteger(value)||value<1||value>2160){
+  if(!Number.isInteger(value)||value<1||value>4320){
     world.reportValidity()
     return
   }
@@ -747,35 +1255,36 @@ function jump(value){
   const within=(value-1)%12+1
   part.selectedIndex=group
   document.getElementById('prev').disabled=yun===0
-  document.getElementById('next').disabled=yun===179
-  document.getElementById('chapter').textContent='觀物篇'+digits[group+1]+'　以元經㑹'+digits[group+1]
+  document.getElementById('next').disabled=yun===359
+  document.getElementById('chapter').textContent='觀物篇'+tableNumber(group+1)+'　以元經㑹'+tableNumber(group+1)
   document.getElementById('chapterNote').textContent=papers.sections[group]
   const current=sourceRow(value)
+  document.getElementById('shiftVolume').textContent='《皇极经世书》'+current.volume+'　宋 · 邵雍'
+  renderEvidence(current)
   document.getElementById('positionInfo').textContent='累计第 '+(yun+1)+' 运 · 本会第 '+(yun%30+1)+' 运 · 运内第 '+within+' 世。第 '+value+' 世从 ('+value+' − 1) × 30 + 1 = '+current.first+' 年开始，到第 '+current.last+' 年结束。'
   rows.replaceChildren()
   for(let n=yun*12+1;n<=yun*12+12;n++){
     const row=sourceRow(n)
     const tr=addText(rows,'tr','')
     if(n===value)tr.className='selected'
-    const button=addText(addText(tr,'td',''),'button',n+(papers.variants[n]?' ※':''))
+    const button=addText(addText(tr,'td',''),'button',n+((papers.variants[n]||papers.critical[n]||row.unresolved)?' ※':''))
     button.onclick=()=>jump(n)
-    addText(tr,'td',row.original)
+    addText(tr,'td',row.original||'混排 · 点行首对读')
     addText(tr,'td',row.first+'–'+row.last)
   }
-  const variant=papers.variants[value]
-  document.getElementById('compare').textContent=variant?'第 '+value+' 世　底本 '+variant[0]+'。另本 '+variant[1]+'。'+variant[2]:'另本第 '+value+' 世　'+current.parallel+'。点击行首换行对读，※ 为校读点。'
+  document.getElementById('compare').textContent='点行首查两本转录，※ 表示重点校读处。'
 }
-for(const number of Object.keys(papers.variants)){
+for(const number of Object.keys({...papers.variants,...papers.critical,4253:true})){
   addText(document.getElementById('differences'),'button',number).onclick=()=>jump(Number(number))
 }
 world.oninput=()=>{
   if(world.value&&world.validity.valid)jump(world.valueAsNumber)
 }
-world.onchange=()=>jump(world.valueAsNumber)
+world.onchange=()=>{if(!world.validity.valid)world.reportValidity()}
 part.onchange=()=>jump(part.selectedIndex*360+1)
 document.getElementById('prev').onclick=()=>jump(world.valueAsNumber-12)
 document.getElementById('next').onclick=()=>jump(world.valueAsNumber+12)
-jump(1)
+jump(2161)
 const picker=document.getElementById('yearCase')
 for(const item of papers.cases)addText(picker,'option',item.year+' · '+item.gua+(item.variant?' · 异说':'')).value=item.year
 listSources(document.getElementById('shelf'))
@@ -783,14 +1292,16 @@ picker.onchange=()=>{
   const item=papers.cases[picker.selectedIndex]
   showStudy(document.getElementById('caseBody'),item)
   renderChangingLines(document.getElementById('changeChart'),item.year)
+  const target=Math.floor((67017+item.year-1)/30)+1
+  addText(document.getElementById('caseBody'),'button','回查第 '+target+' 世原表').onclick=()=>seekRecord(target)
 }
 picker.value='2026'
 picker.onchange()
 document.getElementById('downloadData').onclick=()=>{
-  const data={...papers,rows:Array.from({length:2160},(_,index)=>sourceRow(index+1))}
+  const data={...papers,rows:Array.from({length:4320},(_,index)=>sourceRow(index+1))}
   const link=document.createElement('a')
   link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
-  link.download='huangji-vol1.json'
+  link.download='huangji-vol1-2.json'
   link.click()
   setTimeout(()=>URL.revokeObjectURL(link.href),5000)
 }
@@ -810,6 +1321,10 @@ function showPosition(){
   ? result.map((value,index)=>'第 '+value+[' 会',' 运',' 世',' 年'][index]).join(' · ')
   : '请输入 1 到 129600 之间的整数'
 }
+document.getElementById('toTable').onclick=()=>{
+  if(locate(ordinal.valueAsNumber))seekRecord(Math.ceil(ordinal.valueAsNumber/30))
+  else ordinal.reportValidity()
+}
 ordinal.oninput=showPosition
 showPosition()
 const books=[
@@ -822,7 +1337,11 @@ const books=[
  ['皇极经世','皇極經世/卷十一','《皇极经世》卷十一 · 标点本'],
  ['皇极经世','皇極經世書_(四庫全書本)/卷01上','四库本卷一上 · 以元经会一至三'],
  ['皇极经世','皇極經世書解_(四庫全書本)/卷一','后注 · 皇极经世书解卷一'],
- ['皇极经世','皇極經世書_(四庫全書本)/卷01下','四库本卷一下 · 以元经会四至六']
+ ['皇极经世','皇極經世書_(四庫全書本)/卷01下','四库本卷一下 · 以元经会四至六'],
+ ['皇极经世','皇極經世書_(四庫全書本)/卷02上','四库本卷二上 · 午未'],
+ ['皇极经世','皇極經世書_(四庫全書本)/卷02中','四库本卷二中 · 申酉'],
+ ['皇极经世','皇極經世書_(四庫全書本)/卷02下','四库本卷二下 · 戌亥'],
+ ['皇极经世','皇極經世/卷二上','另本卷二上 · 纪年对读']
 ]
 const entries=[
  [7,'卷一上｜以元经会一','“㑹”同“会”。先把一元当作全表的框架，再读会下的运和世。卷首从日甲、月子、星甲、辰子四栏同时为一开始。'],
@@ -838,6 +1357,15 @@ const entries=[
  [9,'卷一下｜复核连续错位','第 1861 世是第 156 运第一世。用 (156 − 1) × 12 + 1 反算，再核对另本的辰子。底本从 1860 至 1875 多行数字异常，故排序依行位。'],
  [9,'卷一下｜从唐尧到虞舜','卷尾第 2157、2158 世附唐尧二十一、五十一，相隔三十。第 2159、2160 世附虞舜九、三十九，也相隔三十。两种帝王纪年转换时，世序继续累加。'],
  [9,'卷一下｜全卷回算','第六会末位是第 180 运第十二世，共 2160 世，止于第 64800 年，正好是一元的一半。下一会的第一世从第 64801 年起。'],
+ [10,'卷二上｜从巳会到午会','午会从第 181 运、第 2161 世开始。元内第 64801 年，正好越过一元的中点。卷一末虞舜三十九之后，卷二首行附夏禹八。'],
+ [13,'卷二上｜一世多国','第 2243 世另本同时列出魏帝芳、蜀帝禅、吴帝权。三项同在一行，世序只计一次。输入 2243 可对照年号资料。'],
+ [13,'卷二上｜同一帝名跨世','第 2269、2270 世的另本附记分别为宋仁宗二、三十二。二者相差三十，可用来核查一世的跨度。此处的三十二是连续纪年，不能照搬为同一年号的第三十二年。'],
+ [10,'卷二上｜未会的起点','午会最后一世止于第 75600 年。未会第一世是第 2521 世，起于 2520 × 30 + 1 = 75601。'],
+ [11,'卷二中｜申会的星甲','第 241 运起第一世。检验时先算 240 × 12 + 1 = 2881，再核算 2880 × 30 + 1 = 86401。'],
+ [11,'卷二中｜酉会的两个序数','酉是第十会，开头也是星甲、辰子。这里星甲的累计运序为 271，辰子的累计世序为 3241。'],
+ [12,'卷二下｜戌与戊','月栏应按地支读。四库转录在第 3601 世写月戊，另一份作月戌。两种字形可在该行对读。'],
+ [12,'卷二下｜亥会尾段怎样定位','第 4252 世以后有一段数字和地支混排，到第 4269 世恢复。中间十六世保留整段与另本，不把程序推算值填入原文。'],
+ [12,'卷二下｜完整一元','12 会 × 30 运 × 12 世 × 30 年 = 129600 年。第 4320 世包括第 129571 至 129600 年，两端皆计入。'],
  [5,'补读 · 卷十一 · 观物 01｜“尽”是什么','原文选句｜天之大，隂陽盡之矣。地之大，剛柔盡之矣。<br>白话｜天再广大，也可以用阴阳来概括。地再广大，也可以从刚柔去理解。<br>注｜此处“尽”指概括周全。对照下文的“用”“体”，每次都要看作者在概括哪一层。四库本“隂”即“陰”。'],
  [6,'补读 · 卷十一 · 观物 02｜动静的起点和极点','原文选句｜動之始，則陽生焉。動之極，則陰生焉。<br>白话｜运动刚开始时，阳随之出现。运动到了极处，阴随之出现。<br>注｜“始”和“极”讲过程的阶段。下一段的“大”和“小”讲程度，读表时要分清。'],
  [6,'补读 · 卷十一 · 观物 03｜从静读刚柔','原文选句｜靜之始，則柔生焉。靜之極，則剛生焉。<br>白话｜静的开端生柔，静发展到极处生刚。<br>推读｜把这句和上一条并排，按“始、极”两列填写，动这一行填阳、阴，静这一行填柔、刚。'],
