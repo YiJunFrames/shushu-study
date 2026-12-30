@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>术数书房 · 皇极经世专题</title>
+<style>
+body{margin:auto;max-width:960px;padding:4vw;background:#faf7ef;color:#203d36;font:17px/1.75 system-ui}
+h1,h2{font-family:serif;margin:0}h1{font-size:40px}
+header{border-top:5px solid;padding:24px 0}
+small,a,output{color:#944027}
+input,button,select{font:inherit;padding:6px 12px;border:1px solid #bcb7a9;background:white;border-radius:5px;color:inherit}
+button{cursor:pointer;margin:4px 6px 4px 0}
+button[aria-pressed=true]{background:#203d36;color:white}
+section{background:#ede9db;padding:18px;margin-bottom:20px}
+output{display:block;margin-top:8px}
+#query{width:100%;box-sizing:border-box;margin:12px 0}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+article{background:#fffdf8;padding:20px;border-top:2px solid #bca580}
+article p{margin:8px 0}a{font-size:15px}
+</style>
+<header><small>古籍研读　／　入门辑</small><h1>术数书房</h1>以《皇极经世书》为主，兼读奇门、大六壬与六爻。条目为白话导读，点击出处联网核对原文。</header>
+<section><h2>元会运世换算</h2>
+<p>一元含十二会，一会含三十运，一运含十二世，一世为三十年。</p>
+<input id="amount" type="number" min="0" value="1" style="width:100px" aria-label="数量">
+<select id="unit" aria-label="单位"><option value="129600">元</option><option value="10800">会</option><option value="360">运</option><option value="30">世</option></select>
+<output id="years"></output>
+仅按传统模型换算时长。确定某年所在的会、运、世还需指定纪年起点。
+<a href="https://irlib.pccu.edu.tw/retrieve/67068/85-6.pdf#page=28">查换算依据</a></section>
+<nav></nav><input type="search" id="query" placeholder="搜索词条、释义或书名，如 乾、直符、用神" aria-label="搜索">
+<p id="count" aria-live="polite"></p><main></main>
+<script>
+const books=[
+ ['皇极经世','皇極經世書','《皇极经世书》四库本提要'],
+ ['奇门遁甲','遁甲演義','《遁甲演义》'],
+ ['大六壬','六壬大全/1','《六壬大全》卷一'],
+ ['六爻','增刪卜易/序','《增删卜易》序'],
+ ['六爻','增刪卜易/9','《增删卜易》第九篇']
+]
+const entries=[
+ [0,'从哪里读起','北宋邵雍，字尧夫，谥康节。四库本列十四卷。先读提要了解全书布局，再对照纪年表。提要中的评价出自四库馆臣。'],
+ [0,'元、会、运、世','把时间按层级编排。读到“以会经运”，先找作为大单位的会，再看它所统摄的运。可用上方换算器核对每层跨度。'],
+ [0,'纪年表的范围','据提要，书中所列史事从帝尧甲辰至后周显德六年己未。读表时要区分史事记载的开始年份与整个周期的起点。'],
+ [0,'乾兑离震 · 日月星辰','按提要所述，乾配日、兑配月、离配星、震配辰。查“乾”时，先确认语境。通常所说的乾为天，在这组对应中取象为日。'],
+ [0,'坤艮坎巽 · 水火土石','坤配水、艮配火、坎配土、巽配石。容易读错的是坎和离。这里坎对应土，离对应星，读本书的表格时应按本书取象。'],
+ [0,'观物与治乱','提要引用“治生于乱，乱生于治”。读一段史事时，可先记录处于治或乱的哪些迹象，再看作者如何解释转变。把史实、作者解释和自己的推论分栏记下。'],
+ [0,'为什么还不能算值年卦','知道一元有多少年，只确定了周期长度。要复算某个年份的卦，还要记录起算年份、首年计数方式和配卦顺序。比较两张表时先核对这三项。'],
+ [1,'三奇与六仪','乙、丙、丁为三奇，戊、己、庚、辛、壬、癸为六仪。读阳遁一局例时，先沿九宫标出戊的起点，再追踪其余干的排布。'],
+ [1,'值符与值使','原书也写作直符、直使。以阳遁一局甲子旬为例，甲子在坎，天蓬为直符，休门为直使。一个指星，一个指门。'],
+ [1,'旬与换值','甲子至癸酉为一旬，共十个时辰。下一旬从甲戌开始。读盘时先辨旬首，再查该局的符使。'],
+ [2,'天地盘与四课','按月将加占时布天盘。第一课从日干寄宫取上神，第二课从第一课上神再取上神。第三、第四课以日支为起点作同样的推取。'],
+ [2,'三传与发用','初传又称发用，之后为中传、末传。先看四课上下之间的生克，再根据所适用的取传法确定初传。'],
+ [2,'遥克','四课上下无直接克时，读遥克条文要看先后。先查上神是否克日干，再查日干是否克上神。若有多个候选，还要继续辨别。'],
+ [3,'用神','用神是针对所问对象选出的核心爻。先写清问谁、问什么，再查六亲对应。序中以求财和求升迁举例，说明同一爻在不同问题中的作用会变化。'],
+ [3,'动爻与变卦','六爻从下向上数。动爻阴阳互变，静爻保持原状。先记本卦和动爻位置，再核对变卦，便于日后复盘。'],
+ [4,'卦例练习 · 乾之小畜','书中有辰月戊申日得乾为天变风天小畜的例子。乾卦六爻皆阳，小畜上巽下乾。自下往上比较，可见第四爻由阳变阴。'],
+ [3,'旬空与月破','旬空指一旬十个干支组合未配到的两个地支。月破指爻支与月建相冲。查例时分别记下占日所属的旬与当月月建。']
+]
+const amount=document.querySelector('#amount'), unit=document.querySelector('#unit')
+function convert(){
+ const total=amount.valueAsNumber*Number(unit.value)
+ document.querySelector('output').textContent=Number.isFinite(total)&&total>=0 ? '合 '+total.toLocaleString('zh-CN',{maximumSignificantDigits:15})+' 年' : '请输入有效的非负数'
+}
+amount.oninput=unit.onchange=convert
+convert()
+const query=document.querySelector('#query'), main=document.querySelector('main')
+let selected='全部'
+function render(){
+ main.replaceChildren()
+ for(const button of document.querySelectorAll('button')) button.setAttribute('aria-pressed',button.textContent===selected)
+ for(const [index,title,body] of entries){
+  const [category,path,source]=books[index]
+  if(selected!=='全部'&&selected!==category) continue
+  if(!(category+path+source+title+body).includes(query.value.trim())) continue
+  const article=document.createElement('article')
+  article.innerHTML='<small>'+category+'</small><h2>'+title+'</h2><p>'+body+'</p><a target="_blank" rel="noopener" href="https://zh.wikisource.org/zh-hans/'+path+'">'+source+' ↗</a>'
+  main.append(article)
+ }
+ document.querySelector('#count').textContent=main.childElementCount ? '共 '+main.childElementCount+' 条' : '没有匹配条目，试试其他关键词或选择全部。'
+}
+for(const label of new Set(['全部',...books.map(book=>book[0])])){
+ const button=document.createElement('button')
+ button.textContent=label
+ button.onclick=()=>{selected=label;render()}
+ document.querySelector('nav').append(button)
+}
+query.oninput=render
+render()
+</script></html>
+
