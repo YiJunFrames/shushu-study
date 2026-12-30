@@ -18,7 +18,7 @@ main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1
 article{background:#fffdf8;padding:20px;border-top:2px solid #bca580}
 article p{margin:8px 0}a{font-size:15px}
 </style>
-<header><small>古籍研读　／　入门辑</small><h1>术数书房</h1>以《皇极经世书》为主，兼读奇门、大六壬与六爻。条目为白话导读，点击出处联网核对原文。</header>
+<header><small>古籍研读　／　卷十一研读辑</small><h1>术数书房</h1>以《皇极经世书》为主，兼读奇门、大六壬与六爻。条目为白话导读，点击出处联网核对原文。</header>
 <section><h2>元会运世换算</h2>
 <p>一元含十二会，一会含三十运，一运含十二世，一世为三十年。</p>
 <input id="amount" type="number" min="0" value="1" style="width:100px" aria-label="数量">
@@ -26,17 +26,48 @@ article p{margin:8px 0}a{font-size:15px}
 <output id="years"></output>
 仅按传统模型换算时长。确定某年所在的会、运、世还需指定纪年起点。
 <a href="https://irlib.pccu.edu.tw/retrieve/67068/85-6.pdf#page=28">查换算依据</a></section>
+<section>
+<h2>从年序定位会、运、世</h2>
+<label>本元第 <input id="ordinal" type="number" min="1" max="129600" value="11252" style="width:100px"> 年</label>
+<output id="position"></output>
+<details><summary>展开算例与反算方法</summary>
+<p>从 1 数起，先减 1 得到已经过的整年数。依次除以 10800、360、30，每步把余数交给下一步。各商加 1 得到会、运、世，最后余数加 1 得到世内年次。</p>
+<p>例：11252 − 1 = 11251。除以 10800 得 1 余 451，除余数以 360 得 1 余 91，再除以 30 得 3 余 1。因此是第 2 会的第 2 运、第 4 世、第 2 年。反算为 10800 + 360 + 3 × 30 + 2 = 11252。</p>
+<p>这是按层级长度编写的现代算法。输入的是元内序号，不能直接填公历年份求值年卦。</p></details>
+</section>
 <nav></nav><input type="search" id="query" placeholder="搜索词条、释义或书名，如 乾、直符、用神" aria-label="搜索">
 <p id="count" aria-live="polite"></p><main></main>
 <script>
+function locate(year){
+ if(!Number.isInteger(year)||year<1||year>129600) return null
+ const elapsed=year-1
+ return [Math.floor(elapsed/10800)+1,Math.floor(elapsed%10800/360)+1,Math.floor(elapsed%360/30)+1,elapsed%30+1]
+}
+const ordinal=document.querySelector('#ordinal')
+function showPosition(){
+ const result=locate(ordinal.valueAsNumber)
+ document.querySelector('#position').textContent=result
+  ? result.map((value,index)=>'第 '+value+[' 会',' 运',' 世',' 年'][index]).join(' · ')
+  : '请输入 1 到 129600 之间的整数'
+}
+ordinal.oninput=showPosition
+showPosition()
 const books=[
  ['皇极经世','皇極經世書','《皇极经世书》四库本提要'],
  ['奇门遁甲','遁甲演義','《遁甲演义》'],
  ['大六壬','六壬大全/1','《六壬大全》卷一'],
  ['六爻','增刪卜易/序','《增删卜易》序'],
- ['六爻','增刪卜易/9','《增删卜易》第九篇']
+ ['六爻','增刪卜易/9','《增删卜易》第九篇'],
+ ['皇极经世','皇極經世書_(四庫全書本)/卷11','四库本卷十一 · 观物篇五十一'],
+ ['皇极经世','皇極經世/卷十一','《皇极经世》卷十一 · 标点本']
 ]
 const entries=[
+ [5,'观物 01｜“尽”是什么','原文选句｜天之大，隂陽盡之矣。地之大，剛柔盡之矣。<br>白话｜天再广大，也可以用阴阳来概括。地再广大，也可以从刚柔去理解。<br>注｜此处“尽”指概括周全。对照下文的“用”“体”，每次都要看作者在概括哪一层。四库本“隂”即“陰”。'],
+ [6,'观物 02｜动静的起点和极点','原文选句｜動之始，則陽生焉。動之極，則陰生焉。<br>白话｜运动刚开始时，阳随之出现。运动到了极处，阴随之出现。<br>注｜“始”和“极”讲过程的阶段。下一段的“大”和“小”讲程度，读表时要分清。'],
+ [6,'观物 03｜从静读刚柔','原文选句｜靜之始，則柔生焉。靜之極，則剛生焉。<br>白话｜静的开端生柔，静发展到极处生刚。<br>推读｜把这句和上一条并排，按“始、极”两列填写，动这一行填阳、阴，静这一行填柔、刚。'],
+ [5,'观物 04｜天之体与天之变','原文选句｜日為暑，月為寒，星為晝，辰為夜。<br>白话｜作者把日月星辰依次与暑寒昼夜相配。<br>推读｜把前文的太、少也接上：太阳→日→暑，太阴→月→寒，少阳→星→昼，少阴→辰→夜。这里沿用书中的象数对应。'],
+ [5,'观物 05｜地之体与地之化','原文选句｜水為雨，火為風，土為露，石為雷。<br>白话｜水火土石分别配雨风露雷。<br>推读｜太柔→水→雨，太刚→火→风，少柔→土→露，少刚→石→雷。先核对刚柔，再查大小，能避免把少柔和少刚对调。'],
+ [5,'观物 06｜把“感”和“应”拆开读','白话导读｜承接上文，暑寒昼夜分别对应性、情、形、体，归于“感”。雨风露雷分别对应走、飞、草、木，归于“应”。走、飞在这里指走兽、飞禽一类。<br>练习｜从“草”逆查，依次得到露、土、少柔。从“形”逆查，依次得到昼、星、少阳。两条路径属于不同的表。'],
  [0,'从哪里读起','北宋邵雍，字尧夫，谥康节。四库本列十四卷。先读提要了解全书布局，再对照纪年表。提要中的评价出自四库馆臣。'],
  [0,'元、会、运、世','把时间按层级编排。读到“以会经运”，先找作为大单位的会，再看它所统摄的运。可用上方换算器核对每层跨度。'],
  [0,'纪年表的范围','据提要，书中所列史事从帝尧甲辰至后周显德六年己未。读表时要区分史事记载的开始年份与整个周期的起点。'],
