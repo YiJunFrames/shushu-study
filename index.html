@@ -17,19 +17,48 @@ output{display:block;margin-top:8px}
 main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
 article{background:#fffdf8;padding:20px;border-top:2px solid #bca580}
 article p{margin:8px 0}a{font-size:15px}
+.scroll{overflow-x:auto;background:#fffdf8}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:5px 10px;border-bottom:1px solid #ede9db}
+td button{font-size:14px;min-width:52px;padding:2px;margin:0}
+td:last-child{white-space:nowrap}
+.selected{background:#dbe9df}
+#world{width:92px}
+#reader,#examples{border-top:2px solid #ad8867}
+#chapter{margin-top:4px;font-size:24px}
+blockquote{margin:12px 0;padding:12px 14px;background:#fffdf8;border-left:3px solid #944027;font:20px/1.65 "SimSun",serif}
+details{margin:12px 0}
+summary{cursor:pointer}
+@media(max-width:570px){section{padding:13px}th,td{font-size:14px;padding:4px}h2{font-size:22px}input,button,select{padding:6px}}
 </style>
-<header><small>古籍研读　／　卷一上 · 观物篇一</small><h1>术数书房</h1>以《皇极经世书》为主，兼读奇门、大六壬与六爻。条目为白话导读，点击出处联网核对原文。</header>
-<section><h2>卷一上 · 观物篇一 · 以元经会一</h2>
-<p>欽定四庫全書<br>皇極經世書卷一上　宋　邵雍　撰<br>觀物篇一　以元經㑹一</p>
-<p>日甲〈一〉月子〈一〉星甲〈一〉　辰子〈一〉<br>
-辰丑〈二〉　辰寅〈三〉　辰卯〈四〉　辰辰〈五〉<br>
-辰巳〈六〉　辰午〈七〉　辰未〈八〉　辰申〈九〉<br>
-辰酉〈十〉　辰戌〈十一〉　辰亥〈十二〉<br>
-星乙〈二〉　辰子〈十三〉</p>
-<a href="https://zh.wikisource.org/wiki/皇極經世書_(四庫全書本)/卷01上">卷一上原表 · 按电子转录重排</a>
-<p><strong>白话</strong>　从第一元的第一会读起。第一运下列十二世，地支从子排到亥。进入第二运，地支重新从子排，括号里的世序接着记十三。原表只在上层变动时重写相应栏位。</p>
-<p><strong>试推</strong>　第十三世之前已过十二世，共 360 年。它从本元第 361 年开始，到第 390 年结束。下方输入 361，读到的“第 1 世”指第二运内部的次序。原表的“十三”是从开头累计的次序。</p>
-</section><section><h2>元会运世换算</h2>
+<header><small>古籍研读　／　卷一上 · 观物篇一至三</small><h1>术数书房</h1>以《皇极经世书》为主，兼读奇门、大六壬与六爻。条目为白话导读，点击出处联网核对原文。</header>
+<section id="reader">
+<small>《皇极经世书》卷一上　宋 · 邵雍</small>
+<h2 id="chapter"></h2>
+<p id="chapterNote"></p>
+<label>篇次 <select id="part"><option>一 · 子会</option><option>二 · 丑会</option><option>三 · 寅会</option></select></label>
+<label>累计世序 <input id="world" required type="number" min="1" max="1080" value="1"></label>
+<button id="prev">上一运</button><button id="next">下一运</button>
+<p id="positionInfo" aria-live="polite"></p>
+<div class="scroll"><table><thead><tr><th>累计世序</th><th>电子底本 · 本运十二行</th><th>元内年次</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="compare"></p>
+<div id="differences">校读点　</div>
+<details><summary>怎样读原表 · 底本和计算依据</summary>
+<p>日、月、星、辰分别对应元、会、运、世。表中上级栏位只在变化时重写。“辰辰”前字是栏名，后字是第五个地支。从一开始编号，世序乘三十得末年，再减二十九得首年。年次一列为现代换算。</p>
+<p>已按四库本电子转录逐行比对三篇。1,080 行以顺序规则和 7 条写法差异还原，合并空白，保留原字与括号位置。底本页面可能有转录错误，校读意见待核书影。</p>
+<a href="https://zh.wikisource.org/wiki/皇極經世書_(四庫全書本)/卷01上">四库本电子底本</a> ·
+<a href="https://zh.wikisource.org/wiki/皇極經世/卷一上">另一电子转录</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:CADAL06064083_皇極經世書·卷一上.djvu">参考影像目录</a>
+</details>
+</section>
+<section id="examples">
+<h2>值年卦校例</h2>
+<p>每例固定在该年 7 月 1 日正午（东八区），避开换年争议。按现代“1984 甲子起鼎”排法查卦，再读《周易》大象。例题由公开资料整理，释义待复核。</p>
+<label>选年 <select id="yearCase"></select></label>
+<button id="downloadData">导出表格与校例 JSON</button>
+<div id="caseBody"></div>
+</section>
+<section><h2>元会运世换算</h2>
 <p>一元含十二会，一会含三十运，一运含十二世，一世为三十年。</p>
 <input id="amount" type="number" min="0" value="1" style="width:100px" aria-label="数量">
 <select id="unit" aria-label="单位"><option value="129600">元</option><option value="10800">会</option><option value="360">运</option><option value="30">世</option></select>
@@ -45,6 +74,346 @@ article p{margin:8px 0}a{font-size:15px}
 <p>例：11252 − 1 = 11251。除以 10800 得 1 余 451，除余数以 360 得 1 余 91，再除以 30 得 3 余 1。因此是第 2 会的第 2 运、第 4 世、第 2 年。反算为 10800 + 360 + 3 × 30 + 2 = 11252。</p>
 <p>这是按层级长度编写的现代算法。输入的是元内序号，不能直接填公历年份求值年卦。</p></details>
 </section>
+<script type="application/json" id="papers">
+{
+  "version": "HJ-01.1",
+  "sources": {
+    "table": [
+      "吉日通书 · 1984–2043 年卦表",
+      "https://lichcatnhat.vn/zh/yi-timing"
+    ],
+    "branch": [
+      "大雅国学 · 2024–2033 年列例",
+      "https://www.suanguaju.com/zb/60545.html"
+    ],
+    "other": [
+      "中国新闻中心 · 2019–2027 年另一排法",
+      "https://chinanewscenter.com/archives/55109"
+    ],
+    "calc": [
+      "BaziChart · 运世与年卦",
+      "https://bazichart.ai/zh-CN/huangji-jingshi/"
+    ],
+    "calendar": [
+      "香港天文台 · 2026 年 2 月历",
+      "https://www.hko.gov.hk/tc/gts/astron2026/files/2026cal02.pdf"
+    ],
+    "volume": [
+      "四库本卷一上",
+      "https://zh.wikisource.org/wiki/皇極經世書_(四庫全書本)/卷01上"
+    ],
+    "parallel": [
+      "皇极经世卷一上",
+      "https://zh.wikisource.org/wiki/皇極經世/卷一上"
+    ],
+    "mapping": [
+      "日月星辰与元会运世 · 书解卷一",
+      "https://zh.wikisource.org/wiki/皇極經世書解_(四庫全書本)/卷一"
+    ],
+    "epoch": [
+      "积年取值参考 · 现代推演研究",
+      "https://wanlihonghu.com/皇极经世书的推演研究1（基础）/"
+    ]
+  },
+  "cases": [
+    {
+      "year": 1984,
+      "gua": "鼎",
+      "title": "鼎",
+      "quote": "木上有火，鼎；君子以正位凝命。",
+      "reading": "木在火下，托起烹饪之火。这里借鼎的位置谈职责安定。用作讨论时，先分清谁负责执行，谁承担最后的责任。",
+      "sources": [
+        "table"
+      ]
+    },
+    {
+      "year": 2012,
+      "gua": "复",
+      "title": "復",
+      "quote": "雷在地中，復；先王以至日閉關，商旅不行，后不省方。",
+      "reading": "地里有雷，动意初生。文中以冬至暂停往来说明如何养护初生之机。“至日”是象传中的节候，不能据此断定这张年表以冬至换年。",
+      "sources": [
+        "table"
+      ]
+    },
+    {
+      "year": 2019,
+      "gua": "无妄",
+      "title": "無妄",
+      "quote": "天下雷行，物與无妄；先王以茂對時，育萬物。",
+      "reading": "雷行天下，万物各应其时。由此引出顺着时令照料万物。解释“无妄”时，可先辨明可观察的时机，再说人的期待。",
+      "sources": [
+        "table",
+        "other"
+      ]
+    },
+    {
+      "year": 2020,
+      "gua": "明夷",
+      "title": "明夷",
+      "quote": "明入地中，明夷；君子以蒞眾，用晦而明。",
+      "reading": "光入地中。管理众人时，把锋芒收起来，自己对事情仍要看得清楚。可以讨论判断与表达怎样分别把握。",
+      "sources": [
+        "table",
+        "other"
+      ]
+    },
+    {
+      "year": 2021,
+      "gua": "贲",
+      "title": "賁",
+      "quote": "山下有火，賁；君子以明庶政，无敢折獄。",
+      "reading": "山下有火，近处的纹理清楚可见。日常事务可以据此辨明，重大裁断还要更多依据。留意经文从“明”转到“无敢”的语气。",
+      "sources": [
+        "table",
+        "other"
+      ]
+    },
+    {
+      "year": 2022,
+      "gua": "既济",
+      "title": "既濟",
+      "quote": "水在火上，既濟；君子以思患而豫防之。",
+      "reading": "火上已有水，烹煮的条件俱全。越是在事情办妥的时候，越要想到哪里还可能出现问题，及早预备。",
+      "sources": [
+        "table",
+        "other"
+      ]
+    },
+    {
+      "year": 2023,
+      "gua": "家人",
+      "title": "家人",
+      "quote": "風自火出，家人；君子以言有物，而行有恆。",
+      "reading": "风从火中发出，影响由近而远。说话有具体内容，做事前后一致，日常相处才有可依循的尺度。",
+      "sources": [
+        "table",
+        "other"
+      ]
+    },
+    {
+      "year": 2024,
+      "gua": "丰",
+      "title": "豐",
+      "quote": "雷電皆至，豐；君子以折獄致刑。",
+      "reading": "雷电同时到来，明察和行动相配。原文借处理案件说明这个关系。研读时把查明事实和采取行动两步分开。",
+      "sources": [
+        "table",
+        "branch"
+      ]
+    },
+    {
+      "year": 2025,
+      "gua": "革",
+      "title": "革",
+      "quote": "澤中有火，革；君子以治歷明時。",
+      "reading": "泽中有火，两者相互改变。古人借此谈整理历法、辨明时序。拿本例练习时，先问清换年采用哪个时点。",
+      "sources": [
+        "table",
+        "branch"
+      ],
+      "variant": "离"
+    },
+    {
+      "year": 2026,
+      "gua": "同人",
+      "title": "同人",
+      "quote": "天與火，同人；君子以類族辨物。",
+      "reading": "天与火同向而上。经文接着谈分类辨物，提醒人在寻找共同方向时，也看清事物各自的特点。",
+      "sources": [
+        "table",
+        "branch",
+        "calc"
+      ],
+      "variant": "革"
+    },
+    {
+      "year": 2027,
+      "gua": "临",
+      "title": "臨",
+      "quote": "澤上有地，臨；君子以教思无窮，容保民无疆。",
+      "reading": "大地临近水泽。临近他人，意味着愿意长久教导，也为不同的人留出空间。可从“教”和“容”两面讨论。",
+      "sources": [
+        "table",
+        "branch",
+        "calc"
+      ],
+      "variant": "同人"
+    },
+    {
+      "year": 2028,
+      "gua": "损",
+      "title": "損",
+      "quote": "山下有澤，損；君子以懲忿窒欲。",
+      "reading": "山下有泽，象传把减损用在自己的愤怒和欲望上。解释之前先问，要减的是哪一种冲动。",
+      "sources": [
+        "table",
+        "branch"
+      ]
+    }
+  ],
+  "sections": [
+    "子会统领第一至三十运，共三百六十世。读到第十三世，辰栏重新从子排起，星栏已经换成了乙。",
+    "丑会从第三十一运开始。上会的末世是第三百六十世，下一行的地支重归子，累计世序继续走到三百六十一。",
+    "寅会起于第六十一运。它的首行和子会一样写星甲、辰子，区别要看月栏与括号中的累计序号。"
+  ],
+  "note": "四库本卷一上电子转录，按世序重排。HJ-01 以 67017 加有效年为一基年次，1984 甲子起鼎，先天圆图去四正卦。值年卦为现代对照算例，使用东八区七月一日正午。均待校订，不含历史应验结论。",
+  "variants": {
+    "110": [
+      "辰丑〈一百一十〉",
+      "辰丑〈一百十〉",
+      "两种记数都表示一百一十，数值相同。"
+    ],
+    "181": [
+      "星巳〈十六〉辰子〈一百八十一〉",
+      "星己〈十六〉辰子〈一百八十一〉",
+      "星栏依天干顺序应在戊与庚之间。另本作己，四库电子转录作巳，先保留底本。"
+    ],
+    "441": [
+      "辰申〈四四十一〉",
+      "辰申〈四百四十一〉",
+      "按相邻两行与累计世序，疑脱数量单位，换算采用该行次序。"
+    ],
+    "661": [
+      "星巳〈五十六〉辰子〈六百六十一〉",
+      "星己〈五十六〉辰子〈六百六十一〉",
+      "星栏依天干顺序应在戊与庚之间。另本作己，四库电子转录作巳，先保留底本。"
+    ],
+    "781": [
+      "星巳〈六十六〉辰子〈七百八十一〉",
+      "星己〈六十六〉辰子〈七百八十一〉",
+      "星栏依天干顺序应在戊与庚之间。另本作己，四库电子转录作巳，先保留底本。"
+    ],
+    "811": [
+      "辰〈午八百十一〉",
+      "辰午〈八百一十一〉",
+      "地支午落在括号里。对照前后行，午应读作辰栏的地支。"
+    ],
+    "1066": [
+      "辰酉〈一六十六〉",
+      "辰酉〈一千六十六〉",
+      "按相邻两行与累计世序，疑脱数量单位，换算采用该行次序。"
+    ]
+  }
+}
+</script>
+<script>
+const papers=JSON.parse(document.getElementById('papers').textContent)
+const digits='〇一二三四五六七八九'
+const tenStems='甲乙丙丁戊己庚辛壬癸'
+const twelveBranches='子丑寅卯辰巳午未申酉戌亥'
+function tableNumber(n){
+  // 卷一上的数字用字例，如一百七、一百十一。
+  const hundreds=Math.floor(n/100)%10
+  const tens=Math.floor(n/10)%10
+  let value=n>=1000?'一千':''
+  if(hundreds)value+=digits[hundreds]+'百'
+  if(tens)value+=(tens===1?'':digits[tens])+'十'
+  if(n%10)value+=digits[n%10]
+  return value
+}
+function sourceRow(number){
+  const elapsed=number-1
+  const partIndex=Math.floor(elapsed/360)
+  const yunIndex=Math.floor(elapsed/12)
+  let line=''
+  if(elapsed%360===0)line='日甲〈一〉月'+twelveBranches[partIndex]+'〈'+digits[partIndex+1]+'〉'
+  if(elapsed%12===0)line+='星'+tenStems[yunIndex%10]+'〈'+tableNumber(yunIndex+1)+'〉'
+  line+='辰'+twelveBranches[elapsed%12]+'〈'+tableNumber(number)+'〉'
+  const variant=papers.variants[number]
+  return {number,original:variant?variant[0]:line,parallel:variant?.[1],first:elapsed*30+1,last:number*30}
+}
+function addText(parent,tag,value){
+  const node=document.createElement(tag)
+  node.textContent=value
+  parent.append(node)
+  return node
+}
+function sourceLink(parent,label,url){
+  const link=addText(parent,'a',label)
+  link.href=url
+  link.target='_blank'
+  link.rel='noreferrer'
+  return link
+}
+function showStudy(container,item){
+  container.replaceChildren()
+  const order=item.year-1984+1
+  const count=item.year+67017
+  const shi=Math.floor((count-1)/30)+1
+  const position=(count-1)%30+1
+  addText(container,'h3',item.year+' 年 · '+item.gua+'卦')
+  addText(container,'p','元内年次 '+count+'（67017 + '+item.year+'），累计第 '+shi+' 世的第 '+position+' 年。先天圆图依次从复至乾、从姤至坤，去乾坤坎离，从鼎起数第 '+order+' 位（'+item.year+' − 1984 + 1）。')
+  addText(container,'blockquote',item.quote)
+  addText(container,'p',item.reading)
+  const links=addText(container,'p','')
+  sourceLink(links,'《周易·'+item.title+'》大象','https://zh.wikisource.org/wiki/周易/'+item.title)
+  for(const ref of item.sources){
+    links.append(' · ')
+    sourceLink(links,...papers.sources[ref])
+  }
+  if(item.variant){
+    const note=addText(container,'p','异说待核　另一资料在丰之后保留离，其 '+item.year+' 年列为'+item.variant+'。本例跳过离。差异来自卦序，七月的算例已避开岁首分歧。')
+    sourceLink(note,' 查看不同排法',papers.sources.other[1])
+  }
+}
+const world=document.getElementById('world')
+const part=document.getElementById('part')
+const rows=document.getElementById('rows')
+function jump(value){
+  if(!Number.isInteger(value)||value<1||value>1080){
+    world.reportValidity()
+    return
+  }
+  world.value=value
+  const group=Math.floor((value-1)/360)
+  const yun=Math.floor((value-1)/12)
+  const within=(value-1)%12+1
+  part.selectedIndex=group
+  document.getElementById('prev').disabled=yun===0
+  document.getElementById('next').disabled=yun===89
+  document.getElementById('chapter').textContent='觀物篇'+digits[group+1]+'　以元經㑹'+digits[group+1]
+  document.getElementById('chapterNote').textContent=papers.sections[group]
+  const current=sourceRow(value)
+  document.getElementById('positionInfo').textContent='累计第 '+(yun+1)+' 运 · 本会第 '+(yun%30+1)+' 运 · 运内第 '+within+' 世。第 '+value+' 世从 ('+value+' − 1) × 30 + 1 = '+current.first+' 年开始，到第 '+current.last+' 年结束。'
+  rows.replaceChildren()
+  for(let n=yun*12+1;n<=yun*12+12;n++){
+    const row=sourceRow(n)
+    const tr=addText(rows,'tr','')
+    if(n===value)tr.className='selected'
+    const button=addText(addText(tr,'td',''),'button',n+(row.parallel?' ※':''))
+    button.onclick=()=>jump(n)
+    addText(tr,'td',row.original)
+    addText(tr,'td',row.first+'–'+row.last)
+  }
+  const variant=papers.variants[value]
+  document.getElementById('compare').textContent=variant?'第 '+value+' 世　底本 '+variant[0]+'。另本 '+variant[1]+'。'+variant[2]:'点行首序号可定位该世。※ 表示两份转录或数字写法值得对读。'
+}
+for(const number of Object.keys(papers.variants)){
+  addText(document.getElementById('differences'),'button',number).onclick=()=>jump(Number(number))
+}
+world.oninput=()=>{
+  if(world.value&&world.validity.valid)jump(world.valueAsNumber)
+}
+world.onchange=()=>jump(world.valueAsNumber)
+part.onchange=()=>jump(part.selectedIndex*360+1)
+document.getElementById('prev').onclick=()=>jump(world.valueAsNumber-12)
+document.getElementById('next').onclick=()=>jump(world.valueAsNumber+12)
+jump(1)
+const picker=document.getElementById('yearCase')
+for(const item of papers.cases)addText(picker,'option',item.year+' · '+item.gua+(item.variant?' · 异说':'')).value=item.year
+picker.onchange=()=>showStudy(document.getElementById('caseBody'),papers.cases[picker.selectedIndex])
+picker.value='2026'
+picker.onchange()
+document.getElementById('downloadData').onclick=()=>{
+  const data={...papers,rows:Array.from({length:1080},(_,index)=>sourceRow(index+1))}
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+  link.download='huangji-vol1a.json'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+}
+</script>
 <nav></nav><input type="search" id="query" placeholder="搜索词条、释义或书名，如 乾、直符、用神" aria-label="搜索">
 <p id="count" aria-live="polite"></p><main></main>
 <script>
@@ -70,7 +439,7 @@ const books=[
  ['六爻','增刪卜易/9','《增删卜易》第九篇'],
  ['皇极经世','皇極經世書_(四庫全書本)/卷11','四库本卷十一 · 观物篇五十一'],
  ['皇极经世','皇極經世/卷十一','《皇极经世》卷十一 · 标点本'],
- ['皇极经世','皇極經世書_(四庫全書本)/卷01上','四库本卷一上 · 以元经会一'],
+ ['皇极经世','皇極經世書_(四庫全書本)/卷01上','四库本卷一上 · 以元经会一至三'],
  ['皇极经世','皇極經世書解_(四庫全書本)/卷一','后注 · 皇极经世书解卷一']
 ]
 const entries=[
@@ -78,6 +447,9 @@ const entries=[
  [8,'卷一上｜日月星辰怎样读','据《皇极经世书解》卷一，日、月、星、辰在此处依次配元、会、运、世。日甲、月子不能直接解为日历上的某日某月。'],
  [7,'卷一上｜为什么写辰辰','辰辰〈五〉中，前一个辰是栏名，后一个辰是地支第五位。第一运第五世从 4 × 30 + 1 = 121 年开始，到第 150 年结束。'],
  [7,'卷一上｜从辰亥到星乙','第十二世为辰亥。星乙〈二〉辰子〈十三〉标记换运。以第十三世为例，先减一得十二，除以十二得一余零，商加一得第二运，余数加一得运内第一世。'],
+ [7,'卷一上｜从子会换到丑会','第三百六十世止于元内第 10800 年。下一世从第 10801 年开始，此时星甲指第三十一运，辰子指第三百六十一世。'],
+ [7,'卷一上｜跨会辨认同名行','星甲与辰子在三会的第一行各出现一次。子、丑、寅三个会首的累计运序分别为 1、31、61，世序为 1、361、721。若只抄干支，会丢失位置。'],
+ [7,'卷一上｜怎样核对疑似缺字','先按前后行数出行次，再对照地支和另一转录。例如第 441 世前后是 440 与 442，所属第 37 运第 9 世应为申。校读意见与底本文字并列保存。'],
  [5,'补读 · 卷十一 · 观物 01｜“尽”是什么','原文选句｜天之大，隂陽盡之矣。地之大，剛柔盡之矣。<br>白话｜天再广大，也可以用阴阳来概括。地再广大，也可以从刚柔去理解。<br>注｜此处“尽”指概括周全。对照下文的“用”“体”，每次都要看作者在概括哪一层。四库本“隂”即“陰”。'],
  [6,'补读 · 卷十一 · 观物 02｜动静的起点和极点','原文选句｜動之始，則陽生焉。動之極，則陰生焉。<br>白话｜运动刚开始时，阳随之出现。运动到了极处，阴随之出现。<br>注｜“始”和“极”讲过程的阶段。下一段的“大”和“小”讲程度，读表时要分清。'],
  [6,'补读 · 卷十一 · 观物 03｜从静读刚柔','原文选句｜靜之始，則柔生焉。靜之極，則剛生焉。<br>白话｜静的开端生柔，静发展到极处生刚。<br>推读｜把这句和上一条并排，按“始、极”两列填写，动这一行填阳、阴，静这一行填柔、刚。'],
@@ -113,7 +485,7 @@ const query=document.querySelector('#query'), main=document.querySelector('main'
 let selected='全部'
 function render(){
  main.replaceChildren()
- for(const button of document.querySelectorAll('button')) button.setAttribute('aria-pressed',button.textContent===selected)
+ for(const button of document.querySelectorAll('nav button')) button.setAttribute('aria-pressed',button.textContent===selected)
  for(const [index,title,body] of entries){
   const [category,path,source]=books[index]
   if(selected!=='全部'&&selected!==category) continue
