@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>皇极经世 · 卷一读表课</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:26px 4%;max-width:1120px;background:#f6f3ea;color:#212f2d;font:16px/1.8 system-ui}header,nav,.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:2px solid #214f47;padding-bottom:14px}small,a{color:#37625b}h1,h2,h3,blockquote{font-family:"Songti SC",SimSun,serif}h1{font-size:clamp(24px,4vw,36px);margin:4px 0;letter-spacing:2px}h2{font-size:23px;margin:6px 0}p{margin:6px 0 12px}button,input,select{background:#fffdf6;color:inherit;font:inherit;padding:6px 12px;border:1px solid #cbcabe;border-radius:5px;max-width:100%}button{cursor:pointer}button:hover,.on{color:white;background:#22564e}input{width:110px}nav{margin:20px 0 10px}nav button{flex:1;white-space:nowrap}main{display:grid;gap:16px;grid-template-columns:1.08fr 1fr;margin:18px 0}section,details{background:#fffdf7;border:1px solid #dfdbcd;padding:20px;border-radius:8px;min-width:0}blockquote{font-size:20px;margin:5px 0 16px;overflow-wrap:anywhere;line-height:1.7}b{color:#933d28}#mark{color:#973d26}summary{cursor:pointer;font-weight:bold}footer{margin:18px 0;font-size:14px}#warn{color:#9f3021}#exercise{border-left:3px solid #af543a}#result{color:#13564b}details{margin-top:12px}li{margin-bottom:6px}@media(max-width:740px){main{grid-template-columns:1fr}section{padding:14px}body{padding:15px}nav button{flex-basis:27%}}
+</style>
+<header><div><small>术数书房　／　皇极经世书　卷一上下</small><h1>从第一世读起</h1></div><button id="save">导出本卷研习数据</button></header>
+<nav id="tabs"></nav><h2 id="title"></h2><p id="reading"></p>
+<div class="row"><select id="mode" aria-label="定位方式"><option>累计世序</option><option>元内年次</option></select><input id="num" type="number" min="1" value="1" aria-label="序号"><button id="go" class="on">查表</button><button id="prev">上一世</button><button id="next">下一世</button><button id="mid">本会之中</button><button id="diff">下一处异文</button></div><div role="alert" id="warn"></div>
+<main><section><small id="loc"></small><h2 id="current"></h2><a id="linkA" target="_blank" rel="noopener">普通本 ↗</a><blockquote id="a"></blockquote><a id="linkB" target="_blank" rel="noopener">四库本 ↗</a><blockquote id="b"></blockquote><p id="mark"></p><small>本世白话 · 按表位换算</small><p id="plain"></p></section>
+<section><small>推演过程 · 从 1 起算</small><h2 id="range"></h2><div id="steps"></div><p id="result"></p><small>元内年次按本元起点计数。换成公历还需另定纪元。</small></section></main>
+<section><small>清 · 王植《皇极经世书解》卷一　<a href="https://zh.wikisource.org/wiki/皇極經世書_(四庫全書本)/卷01上" target="_blank" rel="noopener">卷首原表</a>　<a id="comment" target="_blank" rel="noopener">查注本 ↗</a></small><p id="notes"></p><div id="examples" class="row"></div></section>
+<details open><summary>自己验算 · 先想一想，再看答案</summary><p><select id="qa" aria-label="练习题"></select></p><button id="answer">查看答案与原表</button><p id="exercise"></p></details>
+<details><summary>怎样读这六篇</summary><p>在普通本中，每篇占两栏，篇六另有君主纪年栏。从左起第一组向下读完 360 行，再从下一组的顶部读起。横读一行是在对照三会中的相同位置。子、丑等地支每十二世重复，只有连同数字或运序才能唯一定位。</p><p>每元 12 会，每会 30 运，每运 12 世，每世 30 年。表中的日、月、星、辰分别标识元、会、运、世。空栏沿用上文的标记。换算和注家解释分别展示，不能单靠表位推出吉凶。</p></details>
+<footer>原文据中文维基文库各页贡献者，合并空格并拆分末行，保留原字。电子本与整理数据按 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 分享。注释为今译和概述，未逐字核对书影。问答为待老师审订的练习。</footer>
+<script>const book={units:[]}</script><script src="data/01.js"></script><script src="data/02.js"></script>
+<script>
+const $=id=>document.getElementById(id),names='一二三四五六',branches='子丑寅卯辰巳',source='https://zh.wikisource.org/wiki/皇極經世書解_(四庫全書本)/卷一'
+const lessons=[
+['怎样读第一行','开头四个“一”分别标出第一元、第一会、第一运、第一世。接着只写“辰丑二”，上三级仍沿用首行。到第十三世，辰又回到子，星从甲换成乙。','王植把“经”解释为统摄。卷一所引黄畿用一年分月、一天分时辰来说明大小层次。先认清层次，便能读懂只有两个字和一个数字的短行。',[1,2,12,13,181,360]],
+['为什么第二会从三百六十一开始','子会的三十运已经排完。丑会首行把月改成丑，星又见甲，旁边却写三十一。天干可以重用，累计运数接着往下排。','王植所引黄畿把丑会之初定位在第三十一运、第三百六十一世。他又以轻清、重浊解释天地的形成。这是注家的宇宙观，表中直接可核的是起始位置。',[360,361,441,541,720]],
+['寅初和寅中相差多久','寅会从第七百二十一世起。把三百六十世平分，前半会截至第九百世。下一世才进入后半会，所以“寅中”落在第九百零一世。','王植引黄畿把寅初与寅中分开论述，又用气化与形化解释生物的出现。第七十六运和第九百零一世可以回表验证。卷三上“開物始月寅之中”可与此互读。',[721,900,901,1080]],
+['换卷后怎样接着读','卷一上最后是第一千零八十世。翻到卷一下，第一栏从卯会起，运数接第九十一，世数接第一千零八十一。换卷不改变起点。','黄畿把卯初配春分，把卯中配清明，并借节制与礼俗解释人事。这里的节气属于注家的配象，不能当成某一公历年的节气日期。',[1080,1081,1261,1440]],
+['同一个“辰”有几种读法','“月辰五”的辰是第五会的地支。“辰辰”中前一个辰标世这一层，后一个辰才是本运的第五个地支。看第一千四百四十五世就能分清。','黄畿把辰初、辰中分别落在第一百二十一运、第一百三十六运，并借耕作、交易说明人事变化。两点相隔十五运，按本表折合五千四百年。',[1441,1445,1621,1800]],
+['从世序读到帝王纪年','第六会首行的普通本写“月巳六”，四库电子本作“月己〈六〉”。本课按十二支顺序定位巳会。末四世另记唐尧和虞舜的年次，需把君主年次与累计世序分开。','王植所引黄畿谈到从唐虞开始记在位之君。相邻两行若君主相同，可比年数相差多少。跨君主时，计数的起点已经变了。',[1801,1861,1981,2157,2158,2159,2160]]
+]
+const qa=[
+[2,'第二世为什么不再写日、月、星？','沿用第一世的元、会、运，只有世位前进一格。'],
+[13,'元内第 361 年进入哪一运？','第 13 世起于第 361 年，属第二运第一世。'],
+[361,'第 10801 年为什么又见星甲？','天干按十位循环。三十运后回到甲，累计已是第 31 运。'],
+[441,'四库本“四四十一”能直接当作数字吗？','先保留原字。普通本作四百四十一，与表位一致，仍需查书影确认。'],
+[900,'寅会前半段在哪一年结束？','第 900 世末，即元内第 27000 年。'],
+[901,'从寅初到寅中相隔多少年？','相隔 180 世，即 5400 年。寅中从元内第 27001 年开始。'],
+[1081,'卷一下的第一世是不是第一运？','按会内计算是第一运，按全元累计是第 91 运。'],
+[1261,'卯会的后半段从哪一运开始？','第 106 运。卯初为第 91 运，再过 15 运进入后半段。'],
+[1445,'辰辰中的两个辰分别表示什么？','前者标出世，后者指本运第五位。'],
+[1621,'辰会之中是哪一世？','辰初为第 1441 世，往后数 180 世得第 1621 世。'],
+[1801,'第六会为什么用巳定位？','月位依十二地支排列，辰后是巳。原字差异要同时保存。'],
+[1861,'四库转录数字错位时如何处理？','保留错位文本，另查普通本和前后次序。按位置算得第 156 运首世。'],
+[2158,'唐尧二十一与五十一之间隔多久？','同一君主的两个年次相差 30，恰好一世。对照第 2157 世。'],
+[2159,'能否拿虞舜九减去唐尧五十一来求间隔？','不能。两种君主纪年起点不同。按相邻世首计算，间隔仍为 30 年。'],
+[2160,'虞舜九和虞舜三十九能验证什么？','同一君主相邻两世的年次差为 30。单凭此表不能证实绝对公历年代。']]
+
+const rows=[]
+for(let u of book.units){
+ let base=rows.length
+ const lines=u.B.body.slice(2,-1).filter(s=>!s.includes('觀物篇')).flatMap(s=>s.split(/(?<=〉)(?=辰[酉戌亥]〈二千一百)/))
+ if(lines.length!==1080)throw Error('卷一分行需要复核')
+ lines.forEach((s,j)=>{
+ const n=base+j+1,h=Math.floor((n-1)/360),yun=Math.floor((n-1)/12)+1,pos=(n-1)%12+1,slot=(yun-1)%30+1,first=n*30-29,last=n*30
+ const offset=2*Math.floor(j/360),r=u.A.body[0].rows[j%360+1],a=r.slice(offset,offset===4?7:offset+2).join('').replace(/\s/g,''),b=s.replace(/\s/g,'')
+ const diff=a!==b.replace(/[〈〉]/g,''),plain='在第一元的'+branches[h]+'会，这是本会第 '+slot+' 运的第 '+pos+' 世。'+(pos===1?'这一世开启新运。':pos===12?'这一世结束后换运。':'此处沿用本运首行的星位。')+(n>=2157?'普通本另记“'+r[6]+'”。':'')
+ rows.push({n,hui:h+1,yun,slot,pos,first,last,a,b,diff,plain})
+ })
+}
+let current=1
+function btn(where,text,fn){let x=document.createElement('button');x.textContent=text;x.onclick=fn;$(where).append(x);return x}
+lessons.forEach((l,i)=>btn('tabs',names[i]+' · '+branches[i]+'会',()=>display(i*360+1)))
+function display(n,year){
+ const r=rows[n-1],h=r.hui-1,u=book.units[Math.floor(h/3)],l=lessons[h]
+ current=n;$('warn').textContent='';$('num').value=$('mode').selectedIndex?year||r.first:n
+ Array.from($('tabs').children).forEach((x,j)=>x.className=j===h?'on':'')
+ $('title').textContent='观物篇'+names[h]+'　'+l[0];$('reading').textContent=l[1];$('notes').textContent=l[2]
+ $('loc').textContent=u.name+'　／　普通本第 '+((n-1)%360+1)+' 行（不计表头）'
+ $('current').textContent='第 '+n+' 世 · 累计第 '+r.yun+' 运'
+ $('a').textContent=r.a;$('b').textContent=r.b;$('plain').textContent=r.plain
+ $('linkA').href=u.A.permalink;$('linkB').href=u.B.permalink
+ $('mark').textContent=n>=1860&&n<=1875?'四库转录在此段数码混排。下列读数依表位推算，原字待校。':r.diff?'两本字面有别，请对读原字。':''
+ $('range').textContent='元内第 '+r.first+' 至 '+r.last+' 年'
+ $('steps').replaceChildren()
+ for(let s of ['前 '+h+' 会共 '+h+' × 360 = '+h*360+' 世。','本会已过 '+(r.slot-1)+' 运，共 '+(r.slot-1)*12+' 世。','再数到本运第 '+r.pos+' 世，合计 '+h*360+' + '+(r.slot-1)*12+' + '+r.pos+' = '+n+'。','首年为 '+(n-1)+' × 30 + 1 = '+r.first+'。末年为 '+n+' × 30 = '+r.last+'。']){let p=document.createElement('p');p.textContent=s;$('steps').append(p)}
+ $('result').textContent=year?'反查第 '+year+' 年，先减一，再除以 30，商为 '+(n-1)+'，余 '+(year-r.first)+'。即第 '+n+' 世的第 '+(year-r.first+1)+' 年。':''
+ $('examples').replaceChildren();l[3].forEach(i=>btn('examples','第 '+i+' 世',()=>display(i)).className=i===n?'on':'')
+ $('prev').disabled=n===1;$('next').disabled=n===2160
+ $('exercise').textContent=''
+}
+$('comment').href=source
+$('go').onclick=()=>{let y=$('mode').selectedIndex,x=Number($('num').value),max=y?64800:2160
+ if(!Number.isInteger(x)||x<1||x>max){$('warn').textContent='本卷请输入 1 至 '+max+' 的整数。';return}
+ display(y?Math.ceil(x/30):x,y?x:null)}
+$('num').onkeydown=e=>{if(e.key==='Enter')$('go').click()}
+$('mode').onchange=()=>display(current)
+$('prev').onclick=()=>display(current-1);$('next').onclick=()=>display(current+1)
+$('mid').onclick=()=>display(Math.floor((current-1)/360)*360+181)
+$('diff').onclick=()=>display((rows.find(r=>r.n>current&&r.diff)||rows.find(r=>r.diff)).n)
+qa.forEach(([n,q],i)=>$('qa').add(new Option((i+1)+'　'+q,i)))
+$('qa').onchange=()=>$('exercise').textContent=''
+$('answer').onclick=()=>{let [n,q,a]=qa[$('qa').selectedIndex];display(n);$('exercise').textContent='第 '+n+' 世 · '+a}
+$('save').onclick=()=>{
+ let data={title:'皇极经世书·卷一读表课',status:'待审订',credit:'中文维基文库各页贡献者，合并空白、拆行及添加今译',license:'https://creativecommons.org/licenses/by-sa/4.0/',sources:book.units.map(u=>({volume:u.name,a:u.A.permalink,b:u.B.permalink})),commentary:source,lessons:lessons.map(([title,reading,comment,examples],i)=>({hui:i+1,title,reading,comment,examples})),rows,questions:qa.map(([n,question,answer])=>({n,question,answer,status:'待审订'}))}
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='huangji-01.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+display(1)
+</script></html>
