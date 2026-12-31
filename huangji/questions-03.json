@@ -1,0 +1,284 @@
+{
+  "credit": "中文维基文库各页贡献者，分行、重排与原创解读。CC BY-SA 4.0",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "links": [
+    [
+      "卷三上",
+      "https://zh.wikisource.org/w/index.php?oldid=2360095",
+      "https://zh.wikisource.org/w/index.php?oldid=789511"
+    ],
+    [
+      "卷三下",
+      "https://zh.wikisource.org/w/index.php?oldid=2360216",
+      "https://zh.wikisource.org/w/index.php?oldid=789512"
+    ],
+    [
+      "卷二上",
+      "https://zh.wikisource.org/w/index.php?oldid=2358282",
+      "https://zh.wikisource.org/w/index.php?oldid=749825"
+    ],
+    [
+      "卷五上",
+      "https://zh.wikisource.org/w/index.php?oldid=2376622",
+      "https://zh.wikisource.org/w/index.php?oldid=789520"
+    ]
+  ],
+  "commentary": "https://zh.wikisource.org/wiki/皇極經世書解_(四庫全書本)/卷二",
+  "questions": [
+    {
+      "question": "为何寅中从第 76 运起？",
+      "answer": "前两会半共 75 运，下一运为第 76 运。",
+      "status": "待审订",
+      "year": 27001,
+      "evidence": {
+        "part": 13,
+        "yun": 76,
+        "hui": 3,
+        "shi": 901,
+        "first": 27001,
+        "last": 27360,
+        "a": "經星之己七十六",
+        "b": "經星之己七十六",
+        "cycle": ""
+      }
+    },
+    {
+      "question": "第 121 运重复出现，要多计一运吗？",
+      "answer": "保留普通本两行，按相同运序只计一个位置。",
+      "status": "待审订",
+      "year": 43201,
+      "evidence": {
+        "part": 13,
+        "yun": 121,
+        "hui": 5,
+        "shi": 1441,
+        "first": 43201,
+        "last": 43560,
+        "a": "經星之甲一百二十一 ／ 經星之甲一百二十一",
+        "b": "經星之甲一百二十一",
+        "cycle": ""
+      }
+    },
+    {
+      "question": "第 151 运从哪一世起？",
+      "answer": "150 × 12 + 1 = 1801。",
+      "status": "待审订",
+      "year": 54001,
+      "evidence": {
+        "part": 13,
+        "yun": 151,
+        "hui": 6,
+        "shi": 1801,
+        "first": 54001,
+        "last": 54360,
+        "a": "經星之甲一百五十一 ／ 經星之甲一百五十一",
+        "b": "經星之甲一百五十一",
+        "cycle": ""
+      }
+    },
+    {
+      "question": "第 179 运如何接到下一篇？",
+      "answer": "该运至元内第 64440 年，随后进入逐年表。",
+      "status": "待审订",
+      "year": 64081,
+      "evidence": {
+        "part": 13,
+        "yun": 179,
+        "hui": 6,
+        "shi": 2137,
+        "first": 64081,
+        "last": 64440,
+        "a": "經星之壬一百七十九",
+        "b": "經星之壬一百七十九",
+        "cycle": ""
+      }
+    },
+    {
+      "question": "为什么第 180 运从 2149 世开始？",
+      "answer": "此前 179 运计 2148 世。",
+      "status": "待审订",
+      "year": 64441,
+      "evidence": {
+        "part": 14,
+        "yun": 180,
+        "hui": 6,
+        "shi": 2149,
+        "first": 64441,
+        "last": 64441,
+        "a": "甲子",
+        "b": "甲子",
+        "cycle": "甲子"
+      }
+    },
+    {
+      "question": "逐年表多久换一次经辰标题？",
+      "answer": "每 30 年一次，此年开始第 2150 世。",
+      "status": "待审订",
+      "year": 64471,
+      "evidence": {
+        "part": 14,
+        "yun": 180,
+        "hui": 6,
+        "shi": 2150,
+        "first": 64471,
+        "last": 64471,
+        "a": "甲午",
+        "b": "甲午",
+        "cycle": "甲午"
+      }
+    },
+    {
+      "question": "为什么又见甲子？",
+      "answer": "干支六十年循环，此时已跨过两世。",
+      "status": "待审订",
+      "year": 64501,
+      "evidence": {
+        "part": 14,
+        "yun": 180,
+        "hui": 6,
+        "shi": 2151,
+        "first": 64501,
+        "last": 64501,
+        "a": "甲子",
+        "b": "甲子",
+        "cycle": "甲子"
+      }
+    },
+    {
+      "question": "甲子八的八怎样读？",
+      "answer": "对读卷二和卷五，可知指夏禹八年。",
+      "status": "待审订",
+      "year": 64801,
+      "evidence": {
+        "part": 15,
+        "yun": 181,
+        "hui": 7,
+        "shi": 2161,
+        "first": 64801,
+        "last": 64801,
+        "a": "甲子八",
+        "b": "甲子八",
+        "cycle": "甲子"
+      }
+    },
+    {
+      "question": "第 182 运属于哪一会？",
+      "answer": "表头作未八，按全元运序推为午七，暂存分歧。",
+      "status": "待审订",
+      "year": 65161,
+      "evidence": {
+        "part": 16,
+        "yun": 182,
+        "hui": 7,
+        "shi": 2173,
+        "first": 65161,
+        "last": 65161,
+        "a": "甲子二十三",
+        "b": "甲子二十三",
+        "cycle": "甲子"
+      }
+    },
+    {
+      "question": "第 182 运最后一年是哪一格？",
+      "answer": "癸亥九。下一格进第 183 运。",
+      "status": "待审订",
+      "year": 65520,
+      "evidence": {
+        "part": 16,
+        "yun": 182,
+        "hui": 7,
+        "shi": 2184,
+        "first": 65520,
+        "last": 65520,
+        "a": "癸亥九",
+        "b": "癸亥九",
+        "cycle": "癸亥"
+      }
+    },
+    {
+      "question": "换运是否重起君主年次？",
+      "answer": "此处接写甲子十，年次承上。",
+      "status": "待审订",
+      "year": 65521,
+      "evidence": {
+        "part": 17,
+        "yun": 183,
+        "hui": 7,
+        "shi": 2185,
+        "first": 65521,
+        "last": 65521,
+        "a": "甲子十",
+        "b": "甲子十",
+        "cycle": "甲子"
+      }
+    },
+    {
+      "question": "锡周文王的附记在何处？",
+      "answer": "卷三下篇十七末年，癸亥十七。",
+      "status": "待审订",
+      "year": 65880,
+      "evidence": {
+        "part": 17,
+        "yun": 183,
+        "hui": 7,
+        "shi": 2196,
+        "first": 65880,
+        "last": 65880,
+        "a": "癸亥十七〈錫周文王，命為西伯〉",
+        "b": "癸亥十七〈錫周文王命為西伯〉",
+        "cycle": "癸亥"
+      }
+    },
+    {
+      "question": "第 184 运起于哪一世？",
+      "answer": "183 × 12 + 1 = 2197。",
+      "status": "待审订",
+      "year": 65881,
+      "evidence": {
+        "part": 18,
+        "yun": 184,
+        "hui": 7,
+        "shi": 2197,
+        "first": 65881,
+        "last": 65881,
+        "a": "甲子十八",
+        "b": "甲子十八",
+        "cycle": "甲子"
+      }
+    },
+    {
+      "question": "最后一世的第一年如何定位？",
+      "answer": "第 2208 世从 2207 × 30 + 1 年开始。",
+      "status": "待审订",
+      "year": 66211,
+      "evidence": {
+        "part": 18,
+        "yun": 184,
+        "hui": 7,
+        "shi": 2208,
+        "first": 66211,
+        "last": 66211,
+        "a": "甲午二十一",
+        "b": "甲午二十一",
+        "cycle": "甲午"
+      }
+    },
+    {
+      "question": "本卷的时间范围到哪里？",
+      "answer": "第 184 运末，第 2208 世末，元内第 66240 年。",
+      "status": "待审订",
+      "year": 66240,
+      "evidence": {
+        "part": 18,
+        "yun": 184,
+        "hui": 7,
+        "shi": 2208,
+        "first": 66240,
+        "last": 66240,
+        "a": "癸亥四",
+        "b": "癸亥四",
+        "cycle": "癸亥"
+      }
+    }
+  ]
+}
