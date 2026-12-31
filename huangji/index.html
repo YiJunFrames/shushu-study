@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>皇极经世书 · 双本对读</title>
+<style>
+body{margin:auto;max-width:1150px;background:#f7f4eb;color:#282e2b;padding:3vw;font:16px/1.8 system-ui}h1,h2,article{font-family:"Songti SC",SimSun,serif}h1{font-size:34px;letter-spacing:.12em;margin:8px 0}small,a{color:#41615c}b{background:#923828;color:white;padding:5px 9px;font-weight:400}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}button,select,input{font:inherit;color:inherit;padding:5px 10px;background:#fffdf7;border:1px solid #cbc6b6;border-radius:4px;max-width:100%}button{cursor:pointer}button:hover,button.on{background:#22574f;color:white}nav{position:sticky;top:0;background:#f7f4eb;padding:10px 0;border-block:1px solid #b8b19f;display:flex;gap:6px;flex-wrap:wrap;z-index:2}article{font-size:19px;line-height:2;overflow:auto}p,td,th{white-space:pre-wrap;overflow-wrap:anywhere}p{margin:.35em 0}table{border-collapse:separate;border-spacing:0;width:100%;font-size:17px}td,th{min-width:5em;border-bottom:1px solid #dcd7cb;border-right:1px solid #e3ded1;padding:6px 12px;vertical-align:top}th{background:#e1e8df}tr:nth-child(even){background:#fffaf1}h2{color:#853726}#hits{max-height:35vh;overflow:auto}#hits button{display:block;text-align:left;width:100%}mark{background:#f4d398}footer{margin:36px 0;color:#59615b}section{padding:15px 0}input{width:190px}.sound p{white-space:pre;width:max-content}h3{margin-bottom:4px}
+</style>
+<header><div><small>术数书房　／　宋 · 邵雍　　十四卷</small><h1>皇极经世书</h1></div><div><button id="txt">四库本 TXT</button> <button id="json">双本 JSON</button></div></header>
+<nav><button id="prev" aria-label="上一卷">‹</button><select id="vol" aria-label="分卷"></select><button id="next" aria-label="下一卷">›</button><button id="a">普通本</button><button id="b">四库本</button><input id="q" type="search" placeholder="搜双本原字，如 太極"><button id="find">检索</button></nav>
+<div id="hits"></div><section id="info"></section><article id="body"></article>
+<footer>中文维基文库各页贡献者 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>　电子转录经分行、表格重排及图字标记，尚未逐字核对书影。检索请用原字。卷七至十声律表可横向滚动。</footer>
+<script>const book={"title":"皇極經世書","author":"宋 · 邵雍","edition":"維基文庫雙本電子轉錄","credits":"維基文庫各頁貢獻者，修訂記錄見各頁永久連結。保留古籍文字及異文，重排表格與分行，標記圖字，分離附錄。","license":"https://creativecommons.org/licenses/by-sa/4.0/","units":[]}</script><script src="data/00.js"></script><script src="data/01.js"></script><script src="data/02.js"></script><script src="data/03.js"></script><script src="data/04.js"></script><script src="data/05.js"></script><script src="data/06.js"></script><script src="data/07.js"></script><script src="data/08.js"></script><script src="data/09.js"></script><script src="data/10.js"></script><script src="data/11.js"></script><script src="data/12.js"></script><script src="data/13.js"></script><script src="data/14.js"></script><script src="data/15.js"></script><script src="data/16.js"></script><script src="data/17.js"></script><script src="data/18.js"></script><script src="data/19.js"></script><script src="data/20.js"></script><script src="data/21.js"></script><script src="data/22.js"></script><script src="data/23.js"></script><script src="data/24.js"></script><script src="data/25.js"></script><script src="data/26.js"></script><script src="data/27.js"></script>
+<script>
+const $=s=>document.getElementById(s),U=book.units,v=$('vol'),root=$('body')
+function el(parent,tag,s){let x=document.createElement(tag);x.textContent=s||'';parent.append(x);return x}
+U.forEach((u,i)=>el(v,'option',u.name).value=i)
+const flat=x=>typeof x==='string'?x:x.text
+function rows(p,k){return k==='B'?p.body.concat(p.appendix||[]):p.body.flatMap(x=>x.rows?x.rows.map(r=>r.map(flat).join('　')):[x.text])}
+function show(i,k,word='',where=-1){
+let u=U[i];v.value=i;k=k||u.preferred;let p=u[k];$('a').disabled=!u.A;$('a').className=k==='A'?'on':'';$('b').className=k==='B'?'on':'';$('prev').disabled=!i;$('next').disabled=i===27
+let info=$('info');info.replaceChildren();el(info,'b',u.name);info.append('　'+u.chapters.join(' · ')+'　');let link=el(info,'a','核对原页 ↗');link.href=p.permalink;link.target='_blank'
+if(!u.A||u.A.partial||i===5)el(info,'p',!u.A?'普通本缺页，本卷取自四库本。':i===5?'四库本第 4253–4268 世混排，可切换普通本对读。':'普通本仅见篇三十五残表，四库本收篇三十五、三十六。')
+root.replaceChildren();root.className=i>=16&&i<=23&&k==='B'?'sound':''
+let n=0,target
+function write(x,t){if(n===where&&word&&t.includes(word)){let j=t.indexOf(word);x.append(t.slice(0,j));target=el(x,'mark',word);x.append(t.slice(j+word.length))}else x.textContent=t}
+if(k==='B')rows(p,k).forEach((s,j)=>{if(j===p.body.length)el(root,'h2','附录 · 张行成《皇极经世索隐》提要与原序');write(el(root,p.headings.includes(j)?'h3':'p'),s);n++})
+else for(let x of p.body){if(x.rows){let table=el(root,'table');for(let row of x.rows){let tr=el(table,'tr');for(let c of row){let td=el(tr,c.header?'th':'td');td.rowSpan=c.rows||1;td.colSpan=c.cols||1;write(td,flat(c))}n++}}else{write(el(root,x.type==='heading'?'h2':'p'),x.text);n++}}
+root.scrollLeft=0;scrollTo(0,0);if(target)target.scrollIntoView({block:'center',inline:'center'})
+}
+v.onchange=()=>show(+v.value);$('prev').onclick=()=>show(+v.value-1);$('next').onclick=()=>show(+v.value+1);$('a').onclick=()=>show(+v.value,'A');$('b').onclick=()=>show(+v.value,'B')
+$('find').onclick=()=>{let w=$('q').value.trim(),h=$('hits');h.replaceChildren();if(!w)return;let summary=el(h,'small'),total=0
+U.forEach((u,i)=>{for(let k of ['A','B'])if(u[k])rows(u[k],k).forEach((s,j)=>{let m=s.indexOf(w);if(m<0)return;if(++total<=200)el(h,'button',u.name+' · '+(k==='A'?'普通':'四库')+'　'+s.slice(Math.max(0,m-12),m+30)).onclick=()=>{h.replaceChildren();show(i,k,w,j)}})})
+summary.textContent=total+' 行匹配'+(total>200?'，显示前 200 行':'');scrollTo(0,0)}
+$('q').onkeydown=e=>{if(e.key==='Enter')$('find').click()};$('q').oninput=()=>{if(!$('q').value)$('hits').replaceChildren()}
+function save(ext,data){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download='皇极经世书.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('json').onclick=()=>save('json',JSON.stringify(book));$('txt').onclick=()=>save('txt',[book.title,book.author,book.credits,book.license,...U.flatMap(u=>['\n【'+u.name+'】',u.B.permalink,...u.B.body]),'\n【附录 · 张行成《皇极经世索隐》提要及原序】',...U[27].B.appendix].join('\n'));show(1)
+</script></html>
