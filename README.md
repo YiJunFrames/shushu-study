@@ -14,6 +14,8 @@
 
 ### 卷二 · 午会至亥会
 
+[卷二白话与跨卷对读](huangji/lesson-02.md) · [练习题 JSON](huangji/questions-02.json)。离线打开 huangji/lesson-02.html，查第 2243 世可比较蜀主纪年异文。
+
 |对照来源|篇次|会|累计运序|累计世序|元内年次|
 |---|---|---|---|---|---|
 |[四库本卷二上](https://zh.wikisource.org/wiki/皇極經世書_(四庫全書本)/卷02上) · [另本](https://zh.wikisource.org/wiki/皇極經世/卷二上)|七、八|午、未|181–240|2161–2880|64801–86400|
