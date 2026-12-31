@@ -8,6 +8,10 @@
 
 正文按四库本原序，从 [卷一上《观物篇一·以元经会一》](https://zh.wikisource.org/wiki/皇極經世書_(四庫全書本)/卷01上) 开始。卷一、二合计十二会、三百六十运、四千三百二十世。全文已覆盖十四卷，第三批读表课从[卷三上《观物篇十三·以会经运一》](https://zh.wikisource.org/wiki/皇極經世書_(四庫全書本)/卷03上) 的“经日之甲一”“经月之寅三”与“开物始月寅之中”开始。日月星辰的读法参照[《皇极经世书解》卷一](https://zh.wikisource.org/wiki/皇極經世書解_(四庫全書本)/卷一)。
 
+### 卷四 · 以会经运七至十二
+
+[卷四白话与三卷对读](huangji/lesson-04.md) · [18 道练习](huangji/questions-04.json)。下载后打开 huangji/lesson-04.html，可检索人物、年号与干支，按年、运、世定位。第2243世可对照魏蜀吴三列。
+
 ### 卷三 · 以会经运
 
 [六篇导读及干支校读](huangji/lesson-03.md) · [15 道练习](huangji/questions-03.json)。下载后打开 huangji/lesson-03.html。

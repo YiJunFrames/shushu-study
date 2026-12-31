@@ -1,0 +1,101 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>皇极经世 · 卷四读表课</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:26px 4%;max-width:1120px;background:#f6f3ea;color:#212f2d;font:16px/1.8 system-ui}header,nav,.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:2px solid #214f47;padding-bottom:14px}small,a{color:#37625b}h1,h2,h3,blockquote{font-family:"Songti SC",SimSun,serif}h1{font-size:clamp(24px,4vw,36px);margin:4px 0;letter-spacing:2px}h2{font-size:23px;margin:6px 0}p{margin:6px 0 12px}button,input,select{background:#fffdf6;color:inherit;font:inherit;padding:6px 12px;border:1px solid #cbcabe;border-radius:5px;max-width:100%}button{cursor:pointer}button:hover,.on{color:white;background:#22564e}input{width:110px}nav{margin:20px 0 10px}nav button{flex:1;white-space:nowrap}main{display:grid;gap:16px;grid-template-columns:1.08fr 1fr;margin:18px 0}section,details{background:#fffdf7;border:1px solid #dfdbcd;padding:20px;border-radius:8px;min-width:0}blockquote{font-size:20px;margin:5px 0 16px;overflow-wrap:anywhere;line-height:1.7}b{color:#933d28}#mark{color:#973d26}summary{cursor:pointer;font-weight:bold}footer{margin:18px 0;font-size:14px}#warn{color:#9f3021}#exercise{border-left:3px solid #af543a}#result{color:#13564b}details{margin-top:12px}li{margin-bottom:6px}@media(max-width:740px){main{grid-template-columns:1fr}section{padding:14px}body{padding:15px}nav button{flex-basis:27%}}
+</style>
+<header><div><small>术数书房　／　皇极经世书　卷四上中下</small><h1>以会经运 · 从周代纪年到闭物</h1></div><button id="save">导出本卷研习数据</button></header>
+<nav id="tabs"></nav><h2 id="title"></h2><p id="reading"></p>
+<div class="row"><select id="mode" aria-label="定位方式"><option>元内年次</option><option>累计运序</option><option>累计世序</option></select><input type="number" id="num" aria-label="序号"><button class="on" id="go">查表</button><button id="prev">上一格</button><button id="next">下一格</button><button id="diff">下一处待校</button></div><div id="warn" role="alert"></div>
+<p><input type="search" id="query" placeholder="人物、年号、干支" aria-label="检索纪年" style="width:220px"><button id="search">检索</button> <select id="matches" aria-label="检索结果"></select></p><main><section><small id="loc"></small><h2 id="position"></h2><a id="A" target="_blank" rel="noopener">普通本 ↗</a><blockquote id="a"></blockquote><a id="B" target="_blank" rel="noopener">四库本 ↗</a><blockquote id="b"></blockquote><p id="mark"></p></section>
+<section><small>按位置计算 · 年次从 1 起</small><h2 id="range"></h2><p id="result"></p><p id="notes"></p><small>公元对照以第67261年为公元244年，公元前后无零年。干支依每运首格甲子顺推。</small></section></main>
+<section><b>第2243世 · 三卷对读</b><p id="evidence"></p><div class="row" id="ex"></div><p id="links"></p></section>
+<details open><summary>研习题 · 18 道</summary><p><select id="qa" aria-label="练习题"></select></p><button id="check">回到原表看答案</button><p id="answer"></p></details>
+<footer>中文维基文库各页贡献者 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。电子本经拆行、合并及重排，尚未逐字核对书影。注解参考 <a id="source" target="_blank" rel="noopener">王植《皇极经世书解》卷二</a>。练习待审订。</footer>
+<script src="table-04-a.js"></script><script src="table-04-b.js"></script><script src="table-04-c.js"></script><script>const data=volumeFour
+const {rows,lessons,headers,links,qa,events}=data
+const $=id=>document.getElementById(id)
+const eventMap=new Map(events.map(([n,...info])=>[n,info]))
+const check=r=>r.cycle&&(!r.a?.startsWith(r.cycle)||!r.b)
+let index=0,year=66241
+function button(parent,label,value){
+ const b=document.createElement('button')
+ b.textContent=label
+ b.onclick=()=>show(value)
+ $(parent).append(b)
+}
+function show(y){
+ if(!Number.isInteger(y)||y<66241||y>113400){
+  $('warn').textContent='卷四范围为元内第66241至113400年，累计第185至315运或第2209至3780世。'
+  return
+ }
+ year=y
+ index=y<=68400?y-66241:2160+Math.floor((y-68401)/360)
+ const r=rows[index],j=r.part-19,v=links[Math.floor(j/2)]
+ const s=Math.ceil(y/30),h=headers[j],event=eventMap.get(r.first)
+ $('warn').textContent=''
+ $('answer').textContent=''
+ $('num').value=[y,r.yun,s][$('mode').selectedIndex]
+ Array.from($('tabs').children).forEach((b,k)=>b.className=k===j?'on':'')
+ $('title').textContent='观物篇'+r.part+' · '+lessons[j][0]
+ $('reading').textContent=lessons[j][1]
+ $('notes').textContent=lessons[j][2]
+ $('loc').textContent=v[0]+'　／　'+(r.cycle?'逐年表 · 普通本'+(r.line?'第'+r.line+'行':'缺行'):'运表 · 无逐年记载')
+ $('position').textContent='第 '+r.yun+' 运 · 第 '+s+' 世'
+ $('A').href=v[1]
+ $('B').href=v[2]
+ const block=data.blocks[r.shi-2209]
+ const heading=r.cycle?block.heading:data.tailHeaders[r.hui-8]||'經月之午七'
+ $('a').textContent=heading+'　'+(r.a||'普通本缺行')+(r.yun===315?'　'+data.closing[0]:'')
+ $('b').textContent=heading+'　'+(r.b||'本世整段待校　'+block.raw)+(r.yun===315?'　'+data.closing[1]:'')
+ $('mark').textContent=(!r.a?'普通本缺行。':r.cycle&&!r.a.startsWith(r.cycle)?'普通本干支异字，顺推为'+r.cycle+'。':'')+(r.b?'':'四库本整段未能逐年对齐。')+(event?' '+event[0]+' · '+event[1]:'')
+ $('range').textContent='元内第 '+y+' 年'+(r.cycle?' · '+(r.year>0?'公元'+r.year:'公元前'+(1-r.year))+'年':'')
+ $('result').textContent='第 '+r.hui+' 会，第 '+r.yun+' 运。本运首年为 '+(r.yun-1)+' × 360 + 1 = '+((r.yun-1)*360+1)+'。本年是本运第 '+((y-1)%360+1)+' 年，本世第 '+((y-1)%30+1)+' 年。'+(r.cycle?'干支顺推为'+r.cycle+'。':'本格覆盖第 '+r.first+' 至 '+r.last+' 年。')
+ $('prev').disabled=index===0
+ $('next').disabled=index===rows.length-1
+}
+lessons.forEach((x,i)=>button('tabs','篇'+(i+19),66241+i*360))
+for(let [n,label] of [[66248,'周平王'],[67041,'缺行'],[67240,'建兴'],[67255,'延熙与赤乌'],[67261,'三国甲子'],[67701,'武后废立'],[67977,'建隆'],[68041,'仁宗'],[68401,'转入运表'],[113400,'闭物']])button('ex',label,n)
+$('evidence').textContent='卷二上　'+data.cross[0]+'。卷四中　甲子五、七、七。卷六上　'+data.cross[1]+'。'
+for(let [name,url] of data.references){
+ let a=document.createElement('a')
+ a.href=url
+ a.target='_blank'
+ a.rel='noopener'
+ a.textContent=name+' ↗　'
+ $('links').append(a)
+}
+$('source').href=data.source
+$('go').onclick=()=>{
+ const v=Number($('num').value)
+ show(Number.isInteger(v)?(v-1)*[1,360,30][$('mode').selectedIndex]+1:NaN)
+}
+$('num').onkeydown=e=>{if(e.key==='Enter')$('go').click()}
+$('mode').onchange=()=>show(year)
+$('prev').onclick=()=>show(rows[index-1].first)
+$('next').onclick=()=>show(rows[index+1].first)
+$('diff').onclick=()=>show((rows.slice(index+1).find(check)||rows.find(check)).first)
+$('search').onclick=()=>{
+ const q=$('query').value.trim()
+ const found=rows.filter(r=>q&&[r.a,r.b,r.cycle,...(eventMap.get(r.first)||[])].some(s=>s&&s.includes(q)))
+ $('matches').replaceChildren(new Option(found.length+' 条结果',''))
+ for(let r of found)$('matches').add(new Option(r.first+' · '+(r.cycle||'第'+r.yun+'运')+' '+(eventMap.get(r.first)?.[0]||r.a?.slice(0,12)||''),r.first))
+ if(found.length)show(found[0].first)
+}
+$('query').onkeydown=e=>{if(e.key==='Enter')$('search').click()}
+$('matches').onchange=()=>{if($('matches').value)show(+$('matches').value)}
+qa.forEach(([y,q],i)=>$('qa').add(new Option((i+1)+'　'+q,i)))
+$('qa').onchange=()=>$('answer').textContent=''
+$('check').onclick=()=>{
+ const [y,q,a]=qa[$('qa').selectedIndex]
+ if(y>113400){show(113400);$('answer').textContent='第 '+y+' 年 · '+a;return}
+ show(y)
+ $('answer').textContent='第 '+y+' 年 · '+a
+}
+$('save').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}))
+ a.download='huangji-04.json'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+show(66241)
+</script></html>
